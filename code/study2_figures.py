@@ -2,7 +2,7 @@ r"""Study 2 figures for the manuscript, from aggregate outputs only.
 
   python -I code/study2_figures.py
 
-Inputs: results/{results,additional_1,additional_2,use_by_class_and_stage}.json. Output: figures/*.pdf
+Inputs: results/{results,additional_1,additional_2,additional_3,use_by_class_and_stage}.json. Output: figures/*.pdf
 """
 import json, os
 import numpy as np
@@ -60,7 +60,7 @@ st = ["1", "2", "3+"]
 v = [pct(R["RQ1"]["correct_by_stage"][s]) for s in st]
 bars(ax[0], ["Stage 1", "Stage 2", "Stages 3-5"], [a for a, _, _ in v], [b for _, b, _ in v], [c for _, _, c in v],
      note=[f"\n({R['RQ1']['correct_by_stage'][s]['k']}/{R['RQ1']['correct_by_stage'][s]['n']})" for s in st])
-ax[0].set_ylabel("Correct on the oracle (%)"); ax[0].set_ylim(0, 85); ax[0].set_title("(a) Correct runnable code by stage")
+ax[0].set_ylabel("Accepted by AOJ (%)"); ax[0].set_ylim(0, 50); ax[0].set_title("(a) Correct runnable code by stage")
 cb = R["RQ1"]["class_by_stage"]
 x = np.arange(3); bottom = np.zeros(3)
 for j, (c, lab) in enumerate((("correct", "Correct"), ("wrong_detectable", "Wrong, fails a sample"),
@@ -77,22 +77,23 @@ save(fig, "F4_rq1_stage.pdf")
 
 # Fig. 5: over-reliance under truth sources (a) and per participant (b)
 fig, ax = plt.subplots(1, 2, figsize=(W2, 2.4), gridspec_kw=dict(width_ratios=[1.1, 1]))
-src = [("Oracle", P["over_reliance_oracle"]["pooled"]), ("Judge,\nTLE correct", None),
-       ("Judge,\nAC only", P["over_reliance_judge_strict"]["pooled"])]
+src = [("AOJ verdict\nof the answer", P["over_reliance_oracle"]["pooled"]), ("Judge,\nTLE correct", None),
+       ("Judge verdict,\nnext submission", P["over_reliance_judge_strict"]["pooled"])]
 tle = E5["E5_1"]["rq2_by_truth"]["judge_tle_ok"]["over_reliance"]
 vals = [100 * src[0][1]["rate"], 100 * tle / 497, 100 * src[2][1]["rate"]]
 lo = [100 * src[0][1]["lo"], vals[1], 100 * src[2][1]["lo"]]
 hi = [100 * src[0][1]["hi"], vals[1], 100 * src[2][1]["hi"]]
 ex = E5["E5_1"]["rq2_without_problems_10_11"]["oracle"]
-labels = [s for s, _ in src] + ["Oracle,\nno P10-11"]
+labels = [s for s, _ in src] + ["AOJ verdict,\nno P10-11"]
 vals.append(100 * ex["over_reliance"] / ex["n"]); lo.append(vals[-1]); hi.append(vals[-1])
-bars(ax[0], labels, vals, lo, hi, note=[f"\n({k}/{n})" for k, n in ((306, 497), (tle, 497), (383, 497), (ex["over_reliance"], ex["n"]))])
+bars(ax[0], labels, vals, lo, hi, note=[f"\n({k}/{n})" for k, n in ((src[0][1]["k"], src[0][1]["n"]), (tle, 497), (src[2][1]["k"], src[2][1]["n"]),
+                                                        (ex["over_reliance"], ex["n"]))])
 ax[0].set_ylim(0, 100); ax[0].set_ylabel("Over-reliance (% of decisions)"); ax[0].set_title("(a) By correctness source")
 for i, (name, col, mk) in enumerate((("over_reliance_oracle", C[0], "o"), ("over_reliance_judge_strict", C[1], "s"))):
     pp = sorted(P[name]["per_participant_sorted"], key=lambda t: t[0] / t[1])
     r = [100 * a / b for a, b in pp]; n = [b for _, b in pp]
     ax[1].scatter(np.arange(1, len(r) + 1) + (i - 0.5) * 0.18, r, s=[6 + 1.2 * m for m in n], facecolor="white",
-                  edgecolor=col, marker=mk, lw=0.9, label="Oracle" if i == 0 else "Judge, AC only")
+                  edgecolor=col, marker=mk, lw=0.9, label="AOJ verdict of the answer" if i == 0 else "Judge verdict, next submission")
 ax[1].set_xlabel("Participant (ranked by rate; marker size = decisions)"); ax[1].set_ylabel("Over-reliance (%)")
 ax[1].set_ylim(-5, 105); ax[1].set_xticks([1, 5, 10, 15, 20]); ax[1].legend(frameon=False, loc="lower right")
 ax[1].set_title("(b) Per participant")
@@ -134,7 +135,7 @@ ax[1].set_ylim(0, 100); ax[1].set_ylabel("Share of 378 rejections (%)"); ax[1].s
 ax[1].tick_params(axis="x", labelsize=6)
 save(fig, "F7_loops.pdf")
 
-# Fig. 8: heatmap participant x problem (oracle over-reliance counts)
+# Fig. 8: heatmap participant x problem (over-reliance counts, AOJ verdicts)
 hm = np.array(P["heatmap_over_reliance_oracle"]["counts"])
 fig, ax = plt.subplots(figsize=(W1, 3.0))
 im = ax.imshow(hm, cmap="Blues", aspect="auto")
@@ -186,8 +187,8 @@ save(fig, "F10_warning.pdf")
 
 # Fig. 11: perspectives on the main rates (pooled / participant-weighted / problem-weighted)
 fig, ax = plt.subplots(figsize=(W1, 2.3))
-names = [("rq1_correct", "Correct\n(RQ1)"), ("unchanged_use", "Unchanged\nuse"), ("over_reliance_oracle", "Over-reliance,\noracle"),
-         ("over_reliance_judge_strict", "Over-reliance,\njudge AC")]
+names = [("rq1_correct", "Correct\n(RQ1)"), ("unchanged_use", "Unchanged\nuse"), ("over_reliance_oracle", "Over-reliance,\nAOJ verdict"),
+         ("over_reliance_judge_strict", "Over-reliance,\nnext sub. AC")]
 x = np.arange(len(names)); w = 0.25
 for j, (lab, f) in enumerate((("Pooled", lambda d: 100 * d["pooled"]["rate"]), ("Participant-weighted", lambda d: 100 * d["participant_macro"]),
                              ("Problem-weighted", lambda d: 100 * d["problem_macro"]))):

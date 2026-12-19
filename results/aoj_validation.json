@@ -1,0 +1,138 @@
+{
+ "note": "rows|columns: first label | second label, 1 = correct",
+ "submissions": {
+  "n": 1047,
+  "verdicts": {
+   "AC": 238,
+   "WA": 491,
+   "CE": 82,
+   "TLE": 216,
+   "MLE": 20
+  },
+  "judge_AC_vs_aoj_pass": {
+   "0|0": 808,
+   "0|1": 1,
+   "1|0": 11,
+   "1|1": 227
+  },
+  "judge_AC_vs_output_pass": {
+   "0|0": 797,
+   "0|1": 12,
+   "1|0": 0,
+   "1|1": 238
+  },
+  "by_verdict": {
+   "AC": {
+    "n": 238,
+    "aoj_pass": 227,
+    "output_pass": 238
+   },
+   "CE": {
+    "n": 82,
+    "aoj_pass": 1,
+    "output_pass": 1
+   },
+   "MLE": {
+    "n": 20,
+    "aoj_pass": 0,
+    "output_pass": 0
+   },
+   "TLE": {
+    "n": 216,
+    "aoj_pass": 0,
+    "output_pass": 11
+   },
+   "WA": {
+    "n": 491,
+    "aoj_pass": 0,
+    "output_pass": 0
+   }
+  }
+ },
+ "answers": {
+  "n": 587,
+  "compiles": 587,
+  "oracle_correct": 180,
+  "aoj_pass": 100,
+  "output_pass": 113,
+  "oracle_vs_aoj_pass": {
+   "0|0": 404,
+   "0|1": 3,
+   "1|0": 83,
+   "1|1": 97
+  },
+  "oracle_vs_output_pass": {
+   "0|0": 396,
+   "0|1": 11,
+   "1|0": 78,
+   "1|1": 102
+  },
+  "by_problem": {
+   "1": {
+    "n": 9,
+    "oracle": 4,
+    "aoj": 4
+   },
+   "2": {
+    "n": 6,
+    "oracle": 4,
+    "aoj": 5
+   },
+   "3": {
+    "n": 63,
+    "oracle": 14,
+    "aoj": 14
+   },
+   "4": {
+    "n": 17,
+    "oracle": 6,
+    "aoj": 6
+   },
+   "5": {
+    "n": 30,
+    "oracle": 7,
+    "aoj": 7
+   },
+   "6": {
+    "n": 86,
+    "oracle": 11,
+    "aoj": 6
+   },
+   "7": {
+    "n": 35,
+    "oracle": 4,
+    "aoj": 4
+   },
+   "8": {
+    "n": 30,
+    "oracle": 9,
+    "aoj": 9
+   },
+   "9": {
+    "n": 47,
+    "oracle": 14,
+    "aoj": 11
+   },
+   "10": {
+    "n": 76,
+    "oracle": 61,
+    "aoj": 9
+   },
+   "11": {
+    "n": 96,
+    "oracle": 33,
+    "aoj": 10
+   },
+   "12": {
+    "n": 49,
+    "oracle": 7,
+    "aoj": 7
+   },
+   "13": {
+    "n": 43,
+    "oracle": 6,
+    "aoj": 8
+   }
+  }
+ }
+}

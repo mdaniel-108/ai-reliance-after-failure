@@ -2,8 +2,9 @@ r"""Study 2 analyses RQ1-RQ4. Aggregates only in results/results.json.
 
   python -I code/study2_analyse.py [--no-bayes]
 
-Inputs (private, outside Git): <STUDY2_DIR>/answers.pkl, decisions.csv, answers_scores.csv; the frozen-oracle scores of
-every submission; the handoff zip; the questionnaire responses. No participant identifier, code, prompt or answer is
+Inputs (private, outside Git): <STUDY2_DIR>/answers.pkl, decisions.csv, answers_scores_aoj.csv and
+submissions_scores_aoj.csv (study2_aoj_labels.py: AOJ verdicts of the AI answers, contest judge verdicts of the
+submissions); the handoff zip; the questionnaire responses. No participant identifier, code, prompt or answer is
 written to the output; per-participant values appear only as distributions or correlations.
 """
 import collections, csv, difflib, json, math, os, pickle, random, sys, zipfile
@@ -19,12 +20,12 @@ import config as cfg  # noqa: E402  (private input locations)
 
 PRIV = cfg.STUDY2_DIR
 ZIP = cfg.HANDOFF_ZIP
-FROZEN = os.path.join(cfg.AUDIT_DIR, "oracle2_frozen_scores.csv")
+FROZEN = os.path.join(cfg.STUDY2_DIR, "submissions_scores_aoj.csv")
 LABELS = os.path.join(cfg.AUDIT_DIR, "tlt_labels.csv")
 QUEST = cfg.QUESTIONNAIRE_XLSX
 QTOOL = HERE
 OUT = os.path.join(HERE, "..", "results", "results.json")
-KINDS = ("sample", "random", "edge", "large")
+KINDS = ("sample", "aoj_cases", "aoj_verdict")
 SEED, NBOOT = 2026, 2000
 BAYES = "--no-bayes" not in sys.argv
 
@@ -69,9 +70,10 @@ def total_pass(r):
 
 
 def main():
-    res = {"note": "Study 2 results RQ1-RQ4; aggregates only. 'correct' = correct on the frozen oracle v2."}
+    res = {"note": "Study 2 results RQ1-RQ4; aggregates only. 'correct' = Accepted on AOJ (AI answers) or by the contest "
+                   "judge (submissions). Keys named 'oracle' hold these main labels."}
     A = pickle.load(open(f"{PRIV}/answers.pkl", "rb"))
-    sc = {r["key"]: r for r in csv.DictReader(open(f"{PRIV}/answers_scores.csv"))}
+    sc = {r["key"]: r for r in csv.DictReader(open(f"{PRIV}/answers_scores_aoj.csv"))}
     fz = {r["submission_id"]: r for r in csv.DictReader(open(FROZEN))}
     subs = list(csv.DictReader(open(f"{d.PROJ}/submissions.csv", encoding="utf-8-sig")))
     sub = {s["submission_id"]: s for s in subs}
@@ -81,8 +83,8 @@ def main():
     rows = []
     for a in A:
         f = fz[a["fail"]]
-        sev_n = int(f["sample_n"]) + int(f["random_n"])
-        sev = (int(f["sample_passed"]) + int(f["random_passed"])) / sev_n if sev_n else None
+        sev_n = int(f["sample_n"]) + int(f["aoj_cases_n"])
+        sev = (int(f["sample_passed"]) + int(f["aoj_cases_passed"])) / sev_n if sev_n else None
         row = dict(rid=a["rid"], user=a["user"], problem=a["problem"], fail=a["fail"], t=a["t"], form=a["form"],
                    scorable=a["scorable"], stage=stage3(a["stage"]), provider=(a["provider"] or "").lower(), severity=sev,
                    fail_verdict=a["fail_verdict"], fail_sample_ok=int(f["sample_passed"]) == int(f["sample_n"]),

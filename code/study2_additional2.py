@@ -40,7 +40,7 @@ def q(v):
 def load():
     A = pickle.load(open(f"{PRIV}/answers.pkl", "rb"))
     byrid = {a["rid"]: a for a in A}
-    sc = {r["key"]: r for r in csv.DictReader(open(f"{PRIV}/answers_scores.csv"))}
+    sc = {r["key"]: r for r in csv.DictReader(open(f"{PRIV}/answers_scores_aoj.csv"))}
     fz = {r["submission_id"]: r for r in csv.DictReader(open(S2.FROZEN))}
     subs = list(csv.DictReader(open(f"{d.PROJ}/submissions.csv", encoding="utf-8-sig")))
     stime = {s["submission_id"]: ts(s["submitted_at"]) for s in subs}

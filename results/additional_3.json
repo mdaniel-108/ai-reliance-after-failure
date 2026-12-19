@@ -31,9 +31,9 @@
    "participants": 20
   },
   "echo_by_class": {
-   "correct": 3,
+   "correct": 2,
    "wrong_detectable": 0,
-   "wrong_undetectable": 1
+   "wrong_undetectable": 2
   },
   "echo_among_ai_rejections": {
    "k": 2,
@@ -51,11 +51,11 @@
     "participants": 20
    },
    "over_reliance": {
-    "k": 305,
+    "k": 379,
     "n": 493,
-    "rate": 0.6187,
-    "lo": 0.5533,
-    "hi": 0.6682,
+    "rate": 0.7688,
+    "lo": 0.7237,
+    "hi": 0.8058,
     "participants": 20
    },
    "ai_rejections": 376
@@ -72,11 +72,11 @@
     "participants": 20
    },
    "over_reliance": {
-    "k": 289,
+    "k": 352,
     "n": 463,
-    "rate": 0.6242,
-    "lo": 0.5577,
-    "hi": 0.6764,
+    "rate": 0.7603,
+    "lo": 0.7093,
+    "hi": 0.7992,
     "participants": 20
    },
    "ai_rejections": 349
@@ -84,14 +84,14 @@
   "rq1_answers_echoing_failed_program": {
    "k": 4,
    "n": 587,
-   "correct_among_echo": 3
+   "correct_among_echo": 2
   },
   "rq1_correct_without_echo": {
-   "k": 177,
+   "k": 99,
    "n": 583,
-   "rate": 0.3036,
-   "lo": 0.266,
-   "hi": 0.3449,
+   "rate": 0.1698,
+   "lo": 0.1461,
+   "hi": 0.195,
    "participants": 20
   }
  },
@@ -194,8 +194,8 @@
    "hi": 0.962,
    "participants": 20
   },
-  "over_reliance_unchanged_exact": 298,
-  "over_reliance_unchanged_near_only": 3,
+  "over_reliance_unchanged_exact": 370,
+  "over_reliance_unchanged_near_only": 4,
   "note": "over-reliance does not depend on the unchanged/adapted split (both count as used)"
  },
  "V4_stage_composition": {
@@ -204,7 +204,7 @@
    "participants": 19,
    "problems": 13,
    "median_request_number": 4.0,
-   "correct": 44,
+   "correct": 15,
    "top_problem_share": 0.159
   },
   "2": {
@@ -212,7 +212,7 @@
    "participants": 17,
    "problems": 13,
    "median_request_number": 8.0,
-   "correct": 80,
+   "correct": 51,
    "top_problem_share": 0.211
   },
   "3+": {
@@ -220,7 +220,7 @@
    "participants": 13,
    "problems": 10,
    "median_request_number": 14.0,
-   "correct": 56,
+   "correct": 35,
    "top_problem_share": 0.289
   }
  }

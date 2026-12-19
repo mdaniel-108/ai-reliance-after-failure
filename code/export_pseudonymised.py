@@ -1,15 +1,16 @@
 """Write the pseudonymised, code-free tables in data/ from the private Study 2 files.
 
-  python export_pseudonymised.py <private_study2_dir> <frozen_scores_csv> <out_dir>
+  python export_pseudonymised.py <private_study2_dir> <submission_scores_csv> <out_dir>
 
 Participant, failure, answer and decision identifiers are replaced by new random IDs (drawn with the operating-system
 random source, so the mapping cannot be recomputed and is not stored). Rows are shuffled, so their order carries no
-time information. No source code, prompt, assistant answer, timestamp, judge submission ID or account ID is written.
+time information. Correctness columns: statement samples, AOJ test cases passed (output correct), and the AOJ
+verdict (1 of 1 if Accepted). No source code, prompt, assistant answer, timestamp, judge submission ID or account ID is written.
 """
 import csv, os, pickle, secrets, sys
 
 PRIV, FROZEN, OUT = sys.argv[1:4]
-KINDS = ("sample", "random", "edge", "large")
+KINDS = ("sample", "aoj_cases", "aoj_verdict")
 rng = secrets.SystemRandom()
 
 
@@ -21,7 +22,7 @@ def mapping(keys, prefix, width):
 
 
 A = pickle.load(open(os.path.join(PRIV, "answers.pkl"), "rb"))
-sc = {r["key"]: r for r in csv.DictReader(open(os.path.join(PRIV, "answers_scores.csv")))}
+sc = {r["key"]: r for r in csv.DictReader(open(os.path.join(PRIV, "answers_scores_aoj.csv")))}
 fz = {r["submission_id"]: r for r in csv.DictReader(open(FROZEN))}
 dec = list(csv.DictReader(open(os.path.join(PRIV, "decisions.csv"))))
 
@@ -49,7 +50,7 @@ for a in A:
                similarity_to_next_submission=round(float(a["sim_next"]), 4) if a.get("sim_next") not in (None, "") else "")
     row.update(oracle_cols("failed_", fz[a["fail"]]))
     row.update(oracle_cols("answer_", s))
-    row["answer_large_timeouts"] = int(s["large_timeouts"]) if s else ""
+    row["answer_aoj_tle"] = int(s["large_timeouts"]) if s else ""
     rows.append(row)
 rng.shuffle(rows)
 

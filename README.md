@@ -5,8 +5,10 @@ manuscript *Reliance on AI Programming Assistance After Failure: Evidence From L
 Verification* (University of Aizu, Japan).
 
 The study follows every answer an AI assistant gave after a failed submission in one four-hour AI-permitted programming
-session (21 participants, 13 contest problems). Each answer with runnable code is scored on a frozen test oracle of 696
-inputs and linked to the participant's next submission.
+session (21 participants, 13 contest problems). Each answer with runnable code is evaluated using the judging infrastructure of
+the Aizu Online Judge (AOJ), where the 13 problems are published as problems 4096 to 4108, and linked to the
+participant's next submission. The programs were submitted under a dedicated AOJ account, `ai_generated_pck2026`,
+whose name marks the code as AI-generated.
 
 > **No participant data are included.** There is no source code, prompt, assistant answer, timestamp, judge
 > submission ID or account ID from the session in this repository. The session appears only as two pseudonymised,
@@ -17,9 +19,9 @@ inputs and linked to the participant's next submission.
 
 | Path | Contents |
 |---|---|
-| [`code/`](code/) | The full analysis pipeline (see [Pipeline](#pipeline)) and the seeded test-input generators in `code/oracle2_gens/` |
+| [`code/`](code/) | The full analysis pipeline (see [Pipeline](#pipeline)), including the AOJ submission and labelling scripts |
 | [`data/`](data/) | Pseudonymised, code-free tables: `answers.csv` (895 answers) and `decisions.csv` (499 decisions) |
-| [`results/`](results/) | Aggregate JSON outputs of every analysis; `results/oracle/` holds the oracle validation |
+| [`results/`](results/) | Aggregate JSON outputs of every analysis, including the AOJ validation (`results/aoj_validation.json`) |
 | [`figures/`](figures/) | The manuscript figures (PDF, with PNG copies for viewing) |
 | [`reproduce/`](reproduce/) | A standard-library script that recomputes the RQ1 and RQ2 counts from `data/` and checks them against `results/` |
 
@@ -29,20 +31,20 @@ All numbers below are in [`results/results.json`](results/results.json) unless a
 
 | | Question | Result |
 |---|---|---|
-| RQ1 | How often is the AI's answer after a failure correct? | 180 of 587 scorable answers were correct on the frozen oracle (30.7%, 95% CI 26.9–34.9). Of the 407 wrong answers, 246 failed the statement's own sample inputs and 161 passed them. |
-| RQ2 | Do participants rely on the answer appropriately? | Acceptance did not depend on correctness: an answer was used in 174 of 185 decisions when it was wrong and detectably so, and in 168 of 172 when it was correct. Over-reliance (a wrong answer used, next submission still wrong) covered 306 of 497 decisions (61.6%, 95% CI 54.9–66.7); under-reliance covered 3. |
+| RQ1 | How often is the AI's answer after a failure correct? | AOJ accepted 101 of 587 scorable answers (17.2%, 95% CI 14.7–19.9). Of the 486 wrong answers, 246 failed the statement's own sample inputs and 240 passed them. |
+| RQ2 | Do participants rely on the answer appropriately? | Acceptance did not depend on correctness: an answer was used in 174 of 185 decisions when it was wrong and detectably so, and in 94 of 97 when it was correct. Over-reliance (a wrong answer used, next submission still wrong) covered 381 of 497 decisions (76.7%, 95% CI 72.1–80.4); under-reliance covered 3. |
 | RQ3 | Does self-reported checking match behavior? | Five questionnaire items compared with logged behavior for 19 participants (`results/results.json`, key `RQ3`; correlations only, no responses). |
-| RQ4 | Can a warning flag over-reliance before submission? | Running the sample inputs would have flagged 174 of the 306 over-reliance events. A learned warning did not outperform a stage-only rule (difference −0.093, 95% CI −0.244 to 0.006). |
+| RQ4 | Can a warning flag over-reliance before submission? | Running the sample inputs would have flagged 174 of the 381 over-reliance events. Among answers that passed the samples, a learned warning held out by participant flagged 68.8% of the wrong ones at a 17.8% false-alarm rate, more than a stage-only rule (difference 0.296, 95% CI 0.207 to 0.371), and reached an AUC of 0.77 held out by problem. |
 
-Two minimum-size gates were not met: G1 (only 9 adapted decisions, against a minimum of 50) and G2 (the under-reliance cell held 4
-decisions from 4 participants, against 30 from 8). RQ2 is therefore reported descriptively. The additional analyses (response to rejection, echo, escalation,
+Two minimum-size gates were not met: G1 (only 9 adapted decisions, against a minimum of 50) and G2 (the under-reliance cell held 3
+decisions from 3 participants, against 30 from 8). RQ2 is therefore reported descriptively. The additional analyses (response to rejection, echo, escalation,
 timing and weighting, answer arrival before the next submission, loop ends, same-request echo, matched false-alarm rates, posterior predictive check) are in `results/additional_1.json` to `additional_6.json`.
 
 ## Figures
 
 Captions follow the manuscript. Participants appear only as anonymous ranks, never as IDs.
 
-**RQ1.** (a) Share of runnable answers correct on the oracle by stage, with participant-cluster 95% intervals;
+**RQ1.** (a) Share of runnable answers accepted by AOJ by stage, with participant-cluster 95% intervals;
 (b) answer classes by stage, with counts.
 
 ![RQ1 by stage](figures/F4_rq1_stage.png)
@@ -59,7 +61,7 @@ proportional to the number of decisions.
 
 ![Over-reliance](figures/F5_over_reliance.png)
 
-**RQ2.** Counts of over-reliance events on the oracle per participant (ranked, anonymous) and problem.
+**RQ2.** Counts of over-reliance events per participant (ranked, anonymous) and problem.
 
 ![Heatmap](figures/F8_heatmap.png)
 
@@ -116,12 +118,12 @@ script that made it. Input locations are set in [`code/config.py`](code/config.p
 
 | Step | Script | Output |
 |---|---|---|
-| 1. Oracle inputs | `code/oracle2_gens/*.py` (seeded generators written from the public statements), `tlt_pck_difftest.py`, `tlt_pck_validate.py` | Candidate inputs, validity per problem (`results/oracle/oracle2_input_validation.json`) |
-| 2. Oracle freeze | `tlt_pck_oracle2_freeze.py runs / score / analyse` | Frozen oracle and its validation (`results/oracle/oracle2_frozen_validation.json`) |
-| 3. Answers and decisions | `study2_decisions.py`, `study2_scorable_answers.py` | Use classification and attribution check (`results/use_validation.json`) |
-| 4. Scoring | `study2_score.py answers` (self-test: `selftest`) | Oracle scores of every scorable answer |
+| 1. Local test runs | `code/oracle2_gens/*.py`, `tlt_pck_difftest.py`, `tlt_pck_validate.py`, `tlt_pck_oracle2_freeze.py` | Statement sample inputs and the local run toolchain; an earlier oracle built here (`results/oracle/`) is not used for correctness |
+| 2. Answers and decisions | `study2_decisions.py`, `study2_scorable_answers.py` | Use classification and attribution check (`results/use_validation.json`) |
+| 3. Sample runs | `study2_score.py answers` (self-test: `selftest`) | Sample results of every scorable answer and submission |
+| 4. AOJ evaluation | `study2_aoj_local.py fetch / subs / answers / compare`, `study2_aoj_submit.py all`, `study2_aoj_labels.py` | AOJ verdicts of the 585 distinct answer programs; local runs of AOJ's published test data that check AOJ against the contest judge (`results/aoj_validation.json`); label tables |
 | 5. Main analyses | `study2_analyse.py` | RQ1–RQ4 (`results/results.json`) |
-| 6. Baseline B2 | `study2_b2_generate.py` (local models, statement only), `study2_score.py b2`, `study2_b2_analyse.py` | `results/b2_results.json` |
+| 6. Baseline B2 | `study2_b2_generate.py` (local models, statement only), `study2_score.py b2`, `study2_aoj_submit.py all b2`, `study2_b2_analyse.py` | `results/b2_results.json` |
 | 7. Additional analyses | `study2_additional1.py` to `study2_additional6.py` | `results/additional_1.json` to `additional_6.json` |
 | 8. Figures | `study2_figures.py` | `figures/*.pdf` |
 | Release tables | `export_pseudonymised.py` | `data/answers.csv`, `data/decisions.csv` |
@@ -138,7 +140,7 @@ in the two writer scripts `_mk.py` and `_mk_x.py` only the first docstring line,
 
 - Source code written by participants, prompts, assistant answers, editor events and timestamps.
 - Judge submission IDs, account IDs and the questionnaire responses.
-- The problem statements (contest copyright) and the frozen oracle file built from them.
+- The problem statements (contest copyright), the AOJ test data (downloadable from AOJ) and the per-program AOJ verdicts.
 - The manuscript itself.
 
 ## Ethics

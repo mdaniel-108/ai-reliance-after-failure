@@ -18,17 +18,17 @@
  },
  "over_reliance": {
   "stage_1": {
-   "k": 181,
+   "k": 206,
    "n": 228,
-   "rate": 0.7939
+   "rate": 0.9035
   },
   "stages_2_5": {
-   "k": 117,
+   "k": 166,
    "n": 255,
-   "rate": 0.4588
+   "rate": 0.651
   },
-  "participants_higher_later": 2,
-  "participants_lower_later": 13,
+  "participants_higher_later": 3,
+  "participants_lower_later": 12,
   "participants_equal": 1
  }
 }

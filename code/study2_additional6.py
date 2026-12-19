@@ -17,7 +17,7 @@ OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "results", 
 SEED, NBOOT = 2026, 2000
 
 A = pickle.load(open(f"{S2.PRIV}/answers.pkl", "rb"))
-sc = {r["key"]: r for r in csv.DictReader(open(f"{S2.PRIV}/answers_scores.csv"))}
+sc = {r["key"]: r for r in csv.DictReader(open(f"{S2.PRIV}/answers_scores_aoj.csv"))}
 fz = {r["submission_id"]: r for r in csv.DictReader(open(S2.FROZEN))}
 subs = list(csv.DictReader(open(f"{d.PROJ}/submissions.csv", encoding="utf-8-sig")))
 sub = {s["submission_id"]: s for s in subs}
@@ -25,8 +25,8 @@ src = lambda s: open(os.path.join(d.PROJ, s["code_path"]), encoding="utf-8", err
 rows = []
 for a in A:                                     # same per-answer table as study2_analyse.main
     f = fz[a["fail"]]
-    sev_n = int(f["sample_n"]) + int(f["random_n"])
-    sev = (int(f["sample_passed"]) + int(f["random_passed"])) / sev_n if sev_n else None
+    sev_n = int(f["sample_n"]) + int(f["aoj_cases_n"])
+    sev = (int(f["sample_passed"]) + int(f["aoj_cases_passed"])) / sev_n if sev_n else None
     row = dict(rid=a["rid"], user=a["user"], problem=a["problem"], fail=a["fail"], t=a["t"], form=a["form"],
                scorable=a["scorable"], stage=S2.stage3(a["stage"]), provider=(a["provider"] or "").lower(), severity=sev,
                fail_verdict=a["fail_verdict"], fail_sample_ok=int(f["sample_passed"]) == int(f["sample_n"]),

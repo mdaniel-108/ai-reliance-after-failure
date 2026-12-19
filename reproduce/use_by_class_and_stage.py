@@ -10,7 +10,7 @@ bootstrap intervals (2,000 resamples, seed 2026). Output: results/use_by_class_a
 import collections, csv, json, os, random
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-KINDS = ("sample", "random", "edge", "large")
+KINDS = ("sample", "aoj_cases", "aoj_verdict")
 A = list(csv.DictReader(open(os.path.join(ROOT, "data", "answers.csv"), encoding="utf-8")))
 AI = {a["answer_id"]: a for a in A}
 D = [x for x in csv.DictReader(open(os.path.join(ROOT, "data", "decisions.csv"), encoding="utf-8"))

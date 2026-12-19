@@ -8,7 +8,7 @@ compared with stages 2-5 among the participants who have decisions at both. Outp
 import collections, csv, json, os
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-KINDS = ("sample", "random", "edge", "large")
+KINDS = ("sample", "aoj_cases", "aoj_verdict")
 A = {a["answer_id"]: a for a in csv.DictReader(open(os.path.join(ROOT, "data", "answers.csv"), encoding="utf-8"))}
 D = [x for x in csv.DictReader(open(os.path.join(ROOT, "data", "decisions.csv"), encoding="utf-8"))
      if x["attribution_rule"] != "ambiguous"]

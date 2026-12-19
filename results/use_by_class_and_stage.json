@@ -2,10 +2,10 @@
  "note": "Use by answer class (decisions) and rates by stage (correctness over runnable answers; unchanged use and over-reliance over decisions).",
  "use_by_class": {
   "correct": {
-   "n": 172,
-   "unchanged": 164,
-   "adapted": 4,
-   "not_used": 4
+   "n": 97,
+   "unchanged": 92,
+   "adapted": 2,
+   "not_used": 3
   },
   "wrong_sample_failing": {
    "n": 185,
@@ -14,80 +14,80 @@
    "not_used": 11
   },
   "wrong_sample_passing": {
-   "n": 140,
-   "unchanged": 132,
-   "adapted": 3,
-   "not_used": 5
+   "n": 215,
+   "unchanged": 204,
+   "adapted": 5,
+   "not_used": 6
   }
  },
  "by_stage": {
   "1": {
    "correct": {
-    "k": 44,
+    "k": 15,
     "n": 295,
-    "rate": 0.1492,
-    "lo": 0.0893,
-    "hi": 0.2145
+    "rate": 0.0508,
+    "lo": 0.0325,
+    "hi": 0.0688
    },
    "unchanged": {
     "k": 222,
     "n": 237,
     "rate": 0.9367,
-    "lo": 0.8936,
-    "hi": 0.9667
+    "lo": 0.8908,
+    "hi": 0.9669
    },
    "over_reliance": {
-    "k": 187,
+    "k": 213,
     "n": 237,
-    "rate": 0.789,
-    "lo": 0.7087,
-    "hi": 0.8594
+    "rate": 0.8987,
+    "lo": 0.8474,
+    "hi": 0.9321
    }
   },
   "2": {
    "correct": {
-    "k": 80,
+    "k": 51,
     "n": 171,
-    "rate": 0.4678,
-    "lo": 0.3217,
-    "hi": 0.6178
+    "rate": 0.2982,
+    "lo": 0.209,
+    "hi": 0.3925
    },
    "unchanged": {
     "k": 147,
     "n": 155,
     "rate": 0.9484,
-    "lo": 0.8963,
+    "lo": 0.8974,
     "hi": 0.9898
    },
    "over_reliance": {
-    "k": 73,
+    "k": 101,
     "n": 155,
-    "rate": 0.471,
-    "lo": 0.3314,
-    "hi": 0.6038
+    "rate": 0.6516,
+    "lo": 0.5509,
+    "hi": 0.7464
    }
   },
   "3-5": {
    "correct": {
-    "k": 56,
+    "k": 35,
     "n": 121,
-    "rate": 0.4628,
-    "lo": 0.3684,
-    "hi": 0.5729
+    "rate": 0.2893,
+    "lo": 0.2443,
+    "hi": 0.3469
    },
    "unchanged": {
     "k": 99,
     "n": 105,
     "rate": 0.9429,
-    "lo": 0.8974,
-    "hi": 0.9872
+    "lo": 0.8966,
+    "hi": 0.9851
    },
    "over_reliance": {
-    "k": 46,
+    "k": 67,
     "n": 105,
-    "rate": 0.4381,
-    "lo": 0.2941,
-    "hi": 0.5575
+    "rate": 0.6381,
+    "lo": 0.5595,
+    "hi": 0.6909
    }
   }
  }

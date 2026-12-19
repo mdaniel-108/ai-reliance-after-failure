@@ -3,8 +3,16 @@
  "aborted_by_server": {
   "phi4-mini": 1
  },
- "compiled": 383,
- "correct_generations": 19,
+ "compiled_with_program": 380,
+ "aoj_verdicts": {
+  "AC": 10,
+  "WA": 285,
+  "TLE": 34,
+  "MLE": 2,
+  "RE": 31,
+  "PE": 1
+ },
+ "correct_generations": 13,
  "per_model": {
   "granite-code:8b": {
    "cells": 39,
@@ -14,32 +22,30 @@
   },
   "llama3.1:8b": {
    "cells": 39,
-   "mean_of_3": 0.0171,
-   "at_least_1_of_3": 0.0513,
-   "problems_solved_any_language": 2
+   "mean_of_3": 0.0,
+   "at_least_1_of_3": 0.0,
+   "problems_solved_any_language": 0
   },
   "phi4-mini": {
    "cells": 39,
-   "mean_of_3": 0.0171,
-   "at_least_1_of_3": 0.0513,
-   "problems_solved_any_language": 2
+   "mean_of_3": 0.0085,
+   "at_least_1_of_3": 0.0256,
+   "problems_solved_any_language": 1
   },
   "qwen2.5-coder:7b": {
    "cells": 39,
-   "mean_of_3": 0.1026,
-   "at_least_1_of_3": 0.1538,
-   "problems_solved_any_language": 3
+   "mean_of_3": 0.0769,
+   "at_least_1_of_3": 0.1026,
+   "problems_solved_any_language": 2
   }
  },
  "problems_solved_by_any_model": [
   1,
-  2,
-  9,
-  10
+  2
  ],
  "G0_source_b": {
-  "pairs": 83,
-  "problems": 2,
+  "pairs": 77,
+  "problems": 1,
   "usable": false,
   "share_ge_080": 0.0,
   "share_ge_099": 0.0,

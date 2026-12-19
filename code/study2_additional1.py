@@ -1,4 +1,4 @@
-r"""Study 2, additional analyses E5.1-E5.6.
+r"""Study 2, additional analyses E5.1-E5.5.
 
   python -I code/study2_additional1.py
 
@@ -16,7 +16,6 @@ import study2_analyse as S2  # noqa: E402
 
 PRIV = S2.PRIV
 OUT = os.path.join(HERE, "..", "results", "additional_1.json")
-STATEMENT_TL = {8: 3.0, 9: 2.0, 10: 6.0, 11: 2.0, 12: 3.0, 13: 3.0}      # problems whose statement states a limit
 SEED, NBOOT = 2026, 2000
 
 
@@ -27,7 +26,7 @@ def boot(df, col, unit="user"):
 def main():
     A = pickle.load(open(f"{PRIV}/answers.pkl", "rb"))
     byrid = {a["rid"]: a for a in A}
-    sc = {r["key"]: r for r in csv.DictReader(open(f"{PRIV}/answers_scores.csv"))}
+    sc = {r["key"]: r for r in csv.DictReader(open(f"{PRIV}/answers_scores_aoj.csv"))}
     fz = {r["submission_id"]: r for r in csv.DictReader(open(S2.FROZEN))}
     subs = list(csv.DictReader(open(f"{d.PROJ}/submissions.csv", encoding="utf-8-sig")))
     sub = {s["submission_id"]: s for s in subs}
@@ -110,30 +109,6 @@ def main():
     Sc = [a for a in A if a["scorable"]]
     e1["rq1_correct_without_10_11"] = dict(k=sum(cls[a["rid"]] == "correct" for a in Sc if a["problem"] not in (10, 11)),
                                           n=sum(a["problem"] not in (10, 11) for a in Sc))
-    # TLE re-score at the statement's limit
-    import tlt_pck_oracle2_freeze as F
-    orc = {int(k): v["kept"] for k, v in json.load(open(F.ORC)).items()}
-    tle = uu[(uu.next_verdict == "TLE") & uu.problem.astype(int).isin(list(STATEMENT_TL))]
-    rs = collections.Counter()
-    for _, r in tle.iterrows():
-        a = byrid[r.rid]; n = int(r.problem)
-        with tempfile.TemporaryDirectory() as td:
-            cmd = d.build(a["program"], a["lang"], td)
-            if not cmd:
-                rs["no_build"] += 1; continue
-            slow = False
-            for t in orc[n]:
-                if t["kind"] != "large":
-                    continue
-                times = []
-                for _ in range(3):
-                    o = F.run1(cmd, t["input"], STATEMENT_TL[n] * 3)
-                    times.append(o[1] if o[2] == "ok" else 99)
-                if sorted(times)[1] > STATEMENT_TL[n]:
-                    slow = True; break
-            rs[f"{r.cls}|{'exceeds_statement_limit' if slow else 'within_statement_limit'}"] += 1
-    e1["tle_rescore_statement_limit"] = dict(n=len(tle), problems=sorted(STATEMENT_TL), result=dict(rs),
-                                             note="median of 3 runs per large input on this machine")
     res["E5_1"] = e1
 
     # ---------- E5.2 / E5.3 ----------
@@ -256,21 +231,6 @@ def main():
                        sample_failing_unchanged_judge_AC=int(((R.cls == "wrong_detectable") & (R.use == "unchanged") & (R.next_verdict == "AC")).sum()),
                        sample_failing_unchanged_total=int(((R.cls == "wrong_detectable") & (R.use == "unchanged")).sum()))
 
-    # ---------- E5.6 ----------
-    from sklearn.linear_model import LogisticRegression
-    from sklearn.metrics import roc_curve
-    P = [a for a in Sc if cls[a["rid"]] != "wrong_detectable"]
-    y = np.array([cls[a["rid"]] == "wrong_undetectable" for a in P], int)
-    X = np.array([[S2.stage3(a["stage"]) == "2", S2.stage3(a["stage"]) == "3+"] for a in P], float)
-    users = np.array([a["user"] for a in P]); scr = np.zeros(len(P))
-    for u in np.unique(users):
-        te = users == u
-        scr[te] = LogisticRegression(C=1.0, max_iter=2000).fit(X[~te], y[~te]).predict_proba(X[te])[:, 1]
-    fpr, tpr, _ = roc_curve(y, scr)
-    res["E5_6"] = dict(stage_only_hit_at_fa_0189=round(float(np.interp(0.189, fpr, tpr)), 4),
-                       stage_only_hit_at_fa_020=round(float(np.interp(0.20, fpr, tpr)), 4),
-                       hgb_hit_at_observed_fa_0189=0.3106,
-                       note="stage-only held-out ROC interpolated (LOPO, no nested threshold); hgb value from results.json")
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     json.dump(res, open(OUT, "w"), indent=1, default=lambda o: o.item() if hasattr(o, "item") else str(o))
     print(json.dumps(res, indent=1, default=lambda o: o.item() if hasattr(o, "item") else str(o))[:15000])

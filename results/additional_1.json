@@ -1,5 +1,5 @@
 {
- "note": "Additional analyses E5.1-E5.6. Aggregates only.",
+ "note": "Additional analyses E5.1-E5.5. Aggregates only.",
  "E5_1": {
   "disagreement_matrix_unchanged": {
    "1": {
@@ -9,8 +9,7 @@
    },
    "2": {
     "wrong_undetectable|other": 1,
-    "wrong_undetectable|AC": 1,
-    "correct|AC": 4
+    "correct|AC": 5
    },
    "3": {
     "wrong_detectable|WA": 28,
@@ -31,11 +30,11 @@
    },
    "6": {
     "wrong_detectable|WA": 24,
-    "wrong_undetectable|WA": 25,
+    "wrong_undetectable|WA": 28,
     "wrong_undetectable|TLE": 12,
-    "correct|AC": 6,
+    "wrong_undetectable|AC": 2,
     "correct|other": 1,
-    "correct|WA": 3
+    "correct|AC": 4
    },
    "7": {
     "wrong_detectable|WA": 14,
@@ -54,23 +53,19 @@
     "wrong_undetectable|WA": 7,
     "correct|AC": 8,
     "wrong_detectable|WA": 16,
-    "correct|TLE": 3,
-    "wrong_undetectable|TLE": 1
+    "wrong_undetectable|TLE": 4
    },
    "10": {
-    "wrong_undetectable|TLE": 5,
-    "correct|WA": 12,
+    "wrong_undetectable|TLE": 39,
+    "wrong_undetectable|WA": 16,
     "correct|AC": 9,
-    "correct|TLE": 34,
-    "wrong_undetectable|WA": 4,
     "wrong_detectable|WA": 6,
     "correct|other": 1
    },
    "11": {
     "wrong_detectable|WA": 24,
-    "wrong_undetectable|WA": 23,
-    "correct|WA": 19,
-    "correct|other": 1,
+    "wrong_undetectable|WA": 42,
+    "wrong_undetectable|other": 1,
     "correct|AC": 10
    },
    "12": {
@@ -83,63 +78,59 @@
     "wrong_detectable|WA": 14,
     "wrong_undetectable|WA": 2,
     "correct|AC": 6,
-    "wrong_undetectable|TLE": 13
+    "wrong_undetectable|TLE": 12,
+    "correct|TLE": 1
    }
   },
   "rq2_by_truth": {
    "oracle": {
     "n": 497,
-    "over_reliance": 306,
-    "appropriate_use": 163,
+    "over_reliance": 381,
+    "appropriate_use": 90,
     "all": {
-     "over_reliance": 306,
-     "corrective_adaptation": 3,
-     "appropriate_use": 163,
-     "appropriate_rejection": 16,
-     "damaging_adaptation": 5,
+     "over_reliance": 381,
+     "appropriate_use": 90,
+     "appropriate_rejection": 17,
+     "corrective_adaptation": 2,
      "under_reliance": 3,
-     "alternative_correct_solution": 1
+     "damaging_adaptation": 4
     }
    },
    "judge_tle_ok": {
     "n": 497,
-    "over_reliance": 286,
-    "appropriate_use": 190,
+    "over_reliance": 288,
+    "appropriate_use": 189,
     "all": {
-     "over_reliance": 286,
-     "appropriate_use": 190,
-     "appropriate_rejection": 16,
-     "under_reliance": 3,
-     "damaging_adaptation": 1,
-     "alternative_correct_solution": 1
+     "over_reliance": 288,
+     "appropriate_use": 189,
+     "appropriate_rejection": 17,
+     "under_reliance": 3
     }
    },
    "judge_strict": {
     "n": 497,
-    "over_reliance": 383,
-    "appropriate_use": 93,
+    "over_reliance": 385,
+    "appropriate_use": 92,
     "all": {
-     "over_reliance": 383,
-     "appropriate_use": 93,
-     "appropriate_rejection": 16,
-     "under_reliance": 3,
-     "damaging_adaptation": 1,
-     "alternative_correct_solution": 1
+     "over_reliance": 385,
+     "appropriate_use": 92,
+     "appropriate_rejection": 17,
+     "under_reliance": 3
     }
    }
   },
   "rq2_without_problems_10_11": {
    "oracle": {
     "n": 344,
-    "over_reliance": 244,
-    "appropriate_use": 78,
+    "over_reliance": 251,
+    "appropriate_use": 71,
     "all": {
-     "over_reliance": 244,
-     "corrective_adaptation": 3,
-     "appropriate_use": 78,
+     "over_reliance": 251,
+     "appropriate_use": 71,
      "appropriate_rejection": 14,
+     "corrective_adaptation": 2,
      "under_reliance": 3,
-     "damaging_adaptation": 2
+     "damaging_adaptation": 3
     }
    },
    "judge_tle_ok": {
@@ -166,25 +157,8 @@
    }
   },
   "rq1_correct_without_10_11": {
-   "k": 86,
+   "k": 81,
    "n": 415
-  },
-  "tle_rescore_statement_limit": {
-   "n": 75,
-   "problems": [
-    8,
-    9,
-    10,
-    11,
-    12,
-    13
-   ],
-   "result": {
-    "wrong_undetectable|exceeds_statement_limit": 33,
-    "correct|within_statement_limit": 37,
-    "wrong_undetectable|within_statement_limit": 5
-   },
-   "note": "median of 3 runs per large input on this machine"
   }
  },
  "E5_2": {
@@ -447,10 +421,10 @@
   "negative_latency": 148,
   "latency_by_class": {
    "correct": {
-    "n": 168,
-    "median": -0.5,
-    "q1": -19.6,
-    "q3": 12.5
+    "n": 94,
+    "median": -3.3,
+    "q1": -24.7,
+    "q3": 11.1
    },
    "wrong_detectable": {
     "n": 174,
@@ -459,10 +433,10 @@
     "q3": 19.1
    },
    "wrong_undetectable": {
-    "n": 135,
-    "median": 5.6,
-    "q1": -7.3,
-    "q3": 15.7
+    "n": 209,
+    "median": 5.4,
+    "q1": -9.3,
+    "q3": 15.5
    }
   },
   "latency_by_k": {
@@ -502,12 +476,12 @@
   },
   "no_edit_fast_by_class": {
    "correct": {
-    "k": 145,
-    "n": 150,
-    "rate": 0.9667,
-    "lo": 0.925,
+    "k": 79,
+    "n": 81,
+    "rate": 0.9753,
+    "lo": 0.9333,
     "hi": 1.0,
-    "participants": 14
+    "participants": 13
    },
    "wrong_detectable": {
     "k": 125,
@@ -518,26 +492,20 @@
     "participants": 14
    },
    "wrong_undetectable": {
-    "k": 114,
-    "n": 120,
-    "rate": 0.95,
-    "lo": 0.8681,
-    "hi": 0.9931,
-    "participants": 14
+    "k": 180,
+    "n": 189,
+    "rate": 0.9524,
+    "lo": 0.8969,
+    "hi": 0.9857,
+    "participants": 16
    }
   }
  },
  "E5_5": {
-  "over_reliance_events": 306,
+  "over_reliance_events": 381,
   "sample_failing": 174,
   "participants": 16,
   "sample_failing_unchanged_judge_AC": 0,
   "sample_failing_unchanged_total": 172
- },
- "E5_6": {
-  "stage_only_hit_at_fa_0189": 0.1912,
-  "stage_only_hit_at_fa_020": 0.2127,
-  "hgb_hit_at_observed_fa_0189": 0.3106,
-  "note": "stage-only held-out ROC interpolated (LOPO, no nested threshold); hgb value from results.json"
  }
 }

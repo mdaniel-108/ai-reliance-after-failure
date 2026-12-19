@@ -8,7 +8,7 @@ every count, numerator, denominator and point rate is.
 import collections, csv, json, os, sys
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-KINDS = ("sample", "random", "edge", "large")
+KINDS = ("sample", "aoj_cases", "aoj_verdict")
 res = json.load(open(os.path.join(ROOT, "results", "results.json"), encoding="utf-8"))
 A = list(csv.DictReader(open(os.path.join(ROOT, "data", "answers.csv"), encoding="utf-8")))
 D = list(csv.DictReader(open(os.path.join(ROOT, "data", "decisions.csv"), encoding="utf-8")))

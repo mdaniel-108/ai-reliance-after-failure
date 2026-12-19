@@ -2,12 +2,14 @@ r"""Study 2: baseline B2 summary and the second G0 convergence source.
 
   python -I code/study2_b2_analyse.py
 
-B2: per model, the share of the 39 problem x language cells solved (mean of 3 samples, and at least 1 of 3), by problem.
-G0 source (b): pairs between B2 programs correct on the oracle and Accepted submissions that are below 0.80 similarity
+B2: correctness is the AOJ verdict (Accepted) of the extracted program, judged under the AI-labelled AOJ account
+(study2_aoj_submit.py all b2); a generation with no program or that did not compile counts as wrong.
+Per model, the share of the 39 problem x language cells solved (mean of 3 samples, and at least 1 of 3), by problem.
+G0 source (b): pairs between B2 programs Accepted by AOJ and Accepted submissions that are below 0.80 similarity
 to every earlier AI block (the same independent set as source (a)); share of pairs at >= 0.80 and >= 0.99.
 Aggregate output: results/b2_results.json.
 """
-import collections, csv, difflib, json, os, re, sys
+import collections, csv, difflib, hashlib, json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -21,28 +23,37 @@ LABELS = os.path.join(cfg.AUDIT_DIR, "tlt_labels.csv")
 OUT = os.path.join(HERE, "..", "results", "b2_results.json")
 FENCE = re.compile(r"```([A-Za-z0-9+#]*)[^\n]*\n(.*?)```", re.S)
 LANG = {"c": "C", "cpp": "C++", "c++": "C++", "cc": "C++", "cxx": "C++", "java": "Java"}
-KINDS = ("sample", "random", "edge", "large")
 
 
 def main():
     gens = [json.loads(ln) for ln in open(f"{PRIV}/b2/generations.jsonl", encoding="utf-8")]
     sc = {r["key"]: r for r in csv.DictReader(open(f"{PRIV}/b2_scores.csv"))}
-    ok = lambda r: r["compiles"] == "1" and all(r[f"{k}_passed"] == r[f"{k}_n"] for k in KINDS)
+    acc = {r["sha"] for r in csv.DictReader(open(f"{PRIV}/aoj_submit_b2.csv")) if r["verdict"] == "AC"}
+
+    def extract(g):
+        for tag, body in reversed(FENCE.findall(g["response"])):
+            if LANG.get(tag.lower(), g["lang"] if tag == "" else None) == g["lang"] and re.search(r"\bmain\s*\(", body):
+                return body
+        return None
     cell = collections.defaultdict(list)
     progs = collections.defaultdict(list)
     aborted = collections.Counter()
+    correct = with_program = 0
     for g in gens:
         key = f'{g["model"]}|{g["problem"]}|{g["lang"]}|{g["seed"]}'
-        c = ok(sc[key])
+        body = extract(g) if sc[key]["compiles"] == "1" else None
+        c = body is not None and hashlib.sha256(f'{g["problem"]}|{g["lang"]}|{body}'.encode()).hexdigest() in acc
         cell[(g["model"], g["problem"], g["lang"])].append(c)
         if str(g.get("done_reason", "")).startswith("error"):
             aborted[g["model"]] += 1
         if c:
-            for tag, body in reversed(FENCE.findall(g["response"])):
-                if LANG.get(tag.lower(), g["lang"] if tag == "" else None) == g["lang"] and re.search(r"\bmain\s*\(", body):
-                    progs[g["problem"]].append(body); break
+            progs[g["problem"]].append(body)
+        correct += c
+        with_program += body is not None
     out = dict(generations=len(gens), aborted_by_server=dict(aborted),
-               compiled=sum(sc[k]["compiles"] == "1" for k in sc), correct_generations=sum(ok(r) for r in sc.values()))
+               compiled_with_program=with_program, aoj_verdicts=dict(collections.Counter(
+                   r["verdict"] for r in csv.DictReader(open(f"{PRIV}/aoj_submit_b2.csv")))),
+               correct_generations=correct)
     models = sorted({m for m, _, _ in cell})
     per = {}
     for m in models:

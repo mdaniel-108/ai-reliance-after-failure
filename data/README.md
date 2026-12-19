@@ -17,13 +17,13 @@ prompt, assistant answer, timestamp, judge submission ID or account ID.
 | `stage`, `provider`, `model` | Assistant stage (1 to 5), provider and model alias that produced the answer |
 | `form` | Form of the answer: `full_program`, `proposal_applied_compiles`, `proposal_applied_no_compile`, `proposal_not_applicable`, `code_fragments_only`, `no_code` |
 | `answer_language` | Language of the answer's program (empty if none) |
-| `scorable` | 1 if the answer contained a runnable program that was scored on the oracle |
+| `scorable` | 1 if the answer contained a runnable program that was evaluated on AOJ |
 | `similarity_to_next_submission` | Token similarity between the answer's program and the next submission (0 to 1) |
-| `failed_compiles`, `failed_<kind>_passed`, `failed_<kind>_n` | Frozen-oracle result of the failed submission, per input kind (`sample`, `random`, `edge`, `large`) |
-| `answer_compiles`, `answer_<kind>_passed`, `answer_<kind>_n` | Frozen-oracle result of the answer's program (empty if not scorable) |
-| `answer_large_timeouts` | Number of large inputs on which the answer's program timed out |
+| `failed_compiles`, `failed_<kind>_passed`, `failed_<kind>_n` | Result of the failed submission per kind: `sample` (statement sample inputs, run locally), `aoj_cases` (AOJ test cases with the expected output, local run of AOJ's published test data), `aoj_verdict` (1 of 1 if the contest judge accepted it) |
+| `answer_compiles`, `answer_<kind>_passed`, `answer_<kind>_n` | The same for the answer's program, where `aoj_verdict` is 1 of 1 if AOJ accepted it (empty if not scorable) |
+| `answer_aoj_tle` | 1 if AOJ returned Time Limit Exceeded for the answer's program |
 
-An answer is **correct** if it compiles and passes every input of every kind; a wrong answer is **detectable** if it
+An answer is **correct** if AOJ accepted it (all kinds passed); a wrong answer is **detectable** if it
 fails the statement's sample inputs and **undetectable** otherwise.
 
 ## `decisions.csv`: one row per decision after a failure with a scorable answer (499 rows)
@@ -40,7 +40,7 @@ fails the statement's sample inputs and **undetectable** otherwise.
 | `similarity` | Similarity between the attributed answer and the next submission |
 | `stage`, `provider`, `form` | Stage, provider and form of the attributed answer |
 | `next_judge_verdict` | Judge verdict of the next submission |
-| `next_compiles`, `next_<kind>_passed`, `next_<kind>_n` | Frozen-oracle result of the next submission |
+| `next_compiles`, `next_<kind>_passed`, `next_<kind>_n` | Result of the next submission per kind, as for the failed submission |
 
 The rules that turn these columns into the paper's answer classes and reliance categories are in
 `reproduce/reproduce_rq1_rq2.py` and, in full, in `code/study2_analyse.py`.
