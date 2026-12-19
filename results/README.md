@@ -17,6 +17,8 @@ anonymous distributions.
 | `additional_6.json` | `code/study2_additional6.py` | Checks M1 and M2: warning rules at matched false-alarm rates; posterior predictive check of the RQ1 model |
 | `use_by_class_and_stage.json` | `reproduce/use_by_class_and_stage.py` | Use by answer class; correctness, unchanged use and over-reliance by stage |
 | `within_stage.json` | `reproduce/within_participant_stage.py` | Unchanged use and over-reliance at stage 1 vs stages 2-5 within participants |
-| `oracle/oracle2_input_validation.json` (earlier oracle, not used for correctness) | `code/tlt_pck_validate.py` | Validity of the candidate oracle inputs per problem |
+| `oracle_vs_aoj.json` | `code/study2_oracle_vs_aoj.py` | Agreement between the AOJ verdict and the independent-oracle label of each runnable answer, per problem |
+| `oracle_labels/*.json` | the same scripts as the files of the same name, run with the independent-oracle labels | Every main result with the independent oracle (696 inputs) as the correctness source for answers and next submissions (second correctness source) |
+| `oracle/oracle2_input_validation.json` (independent oracle, second correctness source) | `code/tlt_pck_validate.py` | Validity of the candidate oracle inputs per problem |
 | `oracle/oracle2_frozen_validation.json` | `code/tlt_pck_oracle2_freeze.py analyse` | Frozen oracle: inputs kept, time limits, specificity and sensitivity with 95% intervals, settings, machine, sha256 manifest |
 | `oracle/oracle_validation.json` | `code/tlt_pck_oracle2.py score` | Preliminary oracle run, superseded by the frozen run |

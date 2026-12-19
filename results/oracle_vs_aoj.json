@@ -1,0 +1,111 @@
+{
+ "note": "rows|columns: oracle label | AOJ label, 1 = correct; aggregates only",
+ "n": 587,
+ "aoj_correct": 101,
+ "oracle_correct": 180,
+ "cells": {
+  "0|0": 403,
+  "0|1": 4,
+  "1|1": 97,
+  "1|0": 83
+ },
+ "agreement": 0.8518,
+ "aoj_verdicts_of_oracle_only": {
+  "TLE": 42,
+  "WA": 33,
+  "RE": 8
+ },
+ "by_problem": {
+  "1": {
+   "n": 9,
+   "aoj": 4,
+   "oracle": 4,
+   "oracle_only": 0,
+   "aoj_only": 0
+  },
+  "2": {
+   "n": 6,
+   "aoj": 5,
+   "oracle": 4,
+   "oracle_only": 0,
+   "aoj_only": 1
+  },
+  "3": {
+   "n": 63,
+   "aoj": 14,
+   "oracle": 14,
+   "oracle_only": 0,
+   "aoj_only": 0
+  },
+  "4": {
+   "n": 17,
+   "aoj": 6,
+   "oracle": 6,
+   "oracle_only": 0,
+   "aoj_only": 0
+  },
+  "5": {
+   "n": 30,
+   "aoj": 7,
+   "oracle": 7,
+   "oracle_only": 0,
+   "aoj_only": 0
+  },
+  "6": {
+   "n": 86,
+   "aoj": 6,
+   "oracle": 11,
+   "oracle_only": 5,
+   "aoj_only": 0
+  },
+  "7": {
+   "n": 35,
+   "aoj": 4,
+   "oracle": 4,
+   "oracle_only": 0,
+   "aoj_only": 0
+  },
+  "8": {
+   "n": 30,
+   "aoj": 9,
+   "oracle": 9,
+   "oracle_only": 0,
+   "aoj_only": 0
+  },
+  "9": {
+   "n": 47,
+   "aoj": 10,
+   "oracle": 14,
+   "oracle_only": 4,
+   "aoj_only": 0
+  },
+  "10": {
+   "n": 76,
+   "aoj": 10,
+   "oracle": 61,
+   "oracle_only": 51,
+   "aoj_only": 0
+  },
+  "11": {
+   "n": 96,
+   "aoj": 10,
+   "oracle": 33,
+   "oracle_only": 23,
+   "aoj_only": 0
+  },
+  "12": {
+   "n": 49,
+   "aoj": 7,
+   "oracle": 7,
+   "oracle_only": 0,
+   "aoj_only": 0
+  },
+  "13": {
+   "n": 43,
+   "aoj": 9,
+   "oracle": 6,
+   "oracle_only": 0,
+   "aoj_only": 3
+  }
+ }
+}

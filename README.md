@@ -38,7 +38,7 @@ All numbers below are in [`results/results.json`](results/results.json) unless a
 
 Two minimum-size gates were not met: G1 (only 9 adapted decisions, against a minimum of 50) and G2 (the under-reliance cell held 3
 decisions from 3 participants, against 30 from 8). RQ2 is therefore reported descriptively. The additional analyses (response to rejection, echo, escalation,
-timing and weighting, answer arrival before the next submission, loop ends, same-request echo, matched false-alarm rates, posterior predictive check) are in `results/additional_1.json` to `additional_6.json`.
+timing and weighting, answer arrival before the next submission, loop ends, same-request echo, matched false-alarm rates, posterior predictive check) are in `results/additional_1.json` to `additional_6.json`. Every main result with the independent oracle (696 inputs) as a second correctness source is in `results/oracle_labels/`, and the agreement of the two answer labels in `results/oracle_vs_aoj.json`.
 
 ## Figures
 
@@ -68,6 +68,11 @@ proportional to the number of decisions.
 **RQ4.** Warning rules in ROC space, held out by participant; the stage-only rule has five operating points (squares).
 
 ![Warning](figures/F10_warning.png)
+
+**RQ4.** Hit rate of the learned warning minus that of the stage-only rule at the stage rule's false-alarm rate, held
+out by participant, with participant-bootstrap 95% intervals.
+
+![Matched false-alarm rates](figures/F13_matched_fa.png)
 
 **After rejection.** (a) Share of decisions in which the next answer was submitted unchanged, by the number of earlier
 rejected unchanged AI submissions on the problem; (b) share of next requests that moved to a higher assistant stage,
@@ -118,14 +123,15 @@ script that made it. Input locations are set in [`code/config.py`](code/config.p
 
 | Step | Script | Output |
 |---|---|---|
-| 1. Local test runs | `code/oracle2_gens/*.py`, `tlt_pck_difftest.py`, `tlt_pck_validate.py`, `tlt_pck_oracle2_freeze.py` | Statement sample inputs and the local run toolchain; an earlier oracle built here (`results/oracle/`) is not used for correctness |
+| 1. Local test runs | `code/oracle2_gens/*.py`, `tlt_pck_difftest.py`, `tlt_pck_validate.py`, `tlt_pck_oracle2_freeze.py` | Statement sample inputs, the local run toolchain and the independent oracle of 696 inputs, the second correctness source (`results/oracle/`) |
 | 2. Answers and decisions | `study2_decisions.py`, `study2_scorable_answers.py` | Use classification and attribution check (`results/use_validation.json`) |
 | 3. Sample runs | `study2_score.py answers` (self-test: `selftest`) | Sample results of every scorable answer and submission |
 | 4. AOJ evaluation | `study2_aoj_local.py fetch / subs / answers / compare`, `study2_aoj_submit.py all`, `study2_aoj_labels.py` | AOJ verdicts of the 585 distinct answer programs; local runs of AOJ's published test data that check AOJ against the contest judge (`results/aoj_validation.json`); label tables |
 | 5. Main analyses | `study2_analyse.py` | RQ1–RQ4 (`results/results.json`) |
 | 6. Baseline B2 | `study2_b2_generate.py` (local models, statement only), `study2_score.py b2`, `study2_aoj_submit.py all b2`, `study2_b2_analyse.py` | `results/b2_results.json` |
 | 7. Additional analyses | `study2_additional1.py` to `study2_additional6.py` | `results/additional_1.json` to `additional_6.json` |
-| 8. Figures | `study2_figures.py` | `figures/*.pdf` |
+| 8. Independent-oracle results | `study2_oracle_vs_aoj.py`; steps 5 and 7 run with the oracle labels | `results/oracle_vs_aoj.json`, `results/oracle_labels/*.json` |
+| 9. Figures | `study2_figures.py` | `figures/*.pdf` |
 | Release tables | `export_pseudonymised.py` | `data/answers.csv`, `data/decisions.csv` |
 
 `build_episode_audit.py` (log parsing) and `analyze_questionnaire.py` (questionnaire items, used for RQ3) provide

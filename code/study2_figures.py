@@ -2,7 +2,7 @@ r"""Study 2 figures for the manuscript, from aggregate outputs only.
 
   python -I code/study2_figures.py
 
-Inputs: results/{results,additional_1,additional_2,additional_3,use_by_class_and_stage}.json. Output: figures/*.pdf
+Inputs: results/{results,additional_1,additional_2,additional_3,use_by_class_and_stage,additional_6}.json. Output: figures/*.pdf
 """
 import json, os
 import numpy as np
@@ -236,3 +236,19 @@ ax[1].set_xticks(range(3)); ax[1].set_xticklabels(["Stage 1", "Stage 2", "Stages
 ax[1].set_xlim(-0.3, 2.5); ax[1].set_ylabel("%"); ax[1].set_title("(b) By stage: answers (correct) and decisions")
 ax[1].legend(loc="upper center", bbox_to_anchor=(0.5, -0.3), ncol=3, frameon=False)
 save(fig, "F12_use_by_class_stage.pdf")
+
+# Fig. 13: learned warning vs stage-only rule at matched false-alarm rates (held out by participant)
+B3 = json.load(open(os.path.join(O, "additional_6.json")))
+mp = sorted({(round(p["stage_fa"], 4), round(p["difference"], 4), round(p["lo"], 4), round(p["hi"], 4))
+             for p in B3["matched_false_alarm"]["points"]})
+fig, ax = plt.subplots(figsize=(W1, 2.3))
+fa = np.array([a for a, _, _, _ in mp]); d = np.array([b for _, b, _, _ in mp])
+lo = np.array([c for _, _, c, _ in mp]); hi = np.array([e for _, _, _, e in mp])
+ax.fill_between(100 * fa, 100 * lo, 100 * hi, color=C[0], alpha=0.18, lw=0, label="95% interval")
+ax.plot(100 * fa, 100 * d, "o-", color=C[0], ms=2.5, lw=0.9, label="Difference in hit rate")
+ax.axhline(0, color="gray", lw=0.7, ls=":")
+ax.axvline(100 * 0.1485, color=C[1], lw=0.7, ls="--")
+ax.text(100 * 0.1485 + 1.5, 52, "stage-1 point", fontsize=6, color=C[1])
+ax.set_xlabel("False-alarm rate of the stage-only rule (%)"); ax.set_ylabel("Learned minus stage rule (points)")
+ax.set_xlim(0, 100); ax.set_ylim(-5, 60); ax.legend(frameon=False, fontsize=6, loc="upper right")
+save(fig, "F13_matched_fa.pdf")
