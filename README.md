@@ -12,7 +12,7 @@ whose name marks the code as AI-generated.
 > **No participant data are included.** There is no source code, prompt, assistant answer, timestamp, judge
 > submission ID or account ID from the session in this repository. The session appears only as two pseudonymised,
 > code-free tables in [`data/`](data/) (new random participant, failure, answer and decision IDs; rows shuffled).
-> They are enough to recompute every RQ1 and RQ2 count in the paper; see [Reproducing the results](#reproducing-the-results).
+> They are enough to recompute the RQ1 and RQ2 counts in the paper, except those on the use of the staged design (`results/design.json`), which need the request records; see [Reproducing the results](#reproducing-the-results).
 
 ## Repository layout
 
@@ -30,7 +30,7 @@ All numbers below are in [`results/results.json`](results/results.json) unless a
 
 | | Question | Result |
 |---|---|---|
-| RQ1 | How often is the AI's answer after a failure correct? | AOJ accepted 101 of 587 scorable answers (17.2%, 95% CI 14.7–19.9). Of the 486 wrong answers, 246 failed the statement's own sample inputs and 240 passed them. |
+| RQ1 | How often is the AI's answer after a failure correct? | AOJ accepted 101 of 587 scorable answers (17.2%, 95% CI 14.7–19.9). Of the 486 wrong answers, 246 failed the statement's own sample inputs and 240 passed them. Correctness was higher from assistant stage 2 on, whether or not a PDF was in the conversation: at stage 2, 23 of 79 answers with a PDF (29.1%) and 28 of 92 without one (30.4%) were correct. PDF attachment opened at the sixth request on a problem, together with stage 2: 0 of 895 earlier requests and 421 of 872 later ones had a PDF, while at least 466 of the 895 already contained the statement as text (`results/design.json`). |
 | RQ2 | Do participants rely on the answer appropriately? | At submission, correct and wrong answers were submitted unchanged at similar rates (92 of 97 and 376 of 400), a selectivity of 0.8 percentage points (95% CI −3.3 to 5.5). Over every runnable answer followed by a submission, selectivity was 11.3 points (95% CI 2.4 to 21.5), since participants passed over 78 answers by asking again, 74 of them wrong (`results/selectivity.json`). Over-reliance (a wrong answer used, next submission still wrong) covered 381 of 497 decisions (76.7%, 95% CI 72.1–80.4); under-reliance covered 3. Unchanged use was similar at every level of problem difficulty (94.7%, 92.5% and 94.8% at low, medium and high difficulty, rated by the contest organizers). Of the 376 wrong answers submitted unchanged, 147 passed more AOJ test cases than the failed program (39.1%), 130 the same number and 99 fewer; 146 failed a case that the failed program had passed (`results/difficulty.json`). |
 | RQ3 | Does self-reported checking match behavior? | Five questionnaire items compared with logged behavior for 19 participants (`results/results.json`, key `RQ3`; correlations only, no responses). |
 | RQ4 | Can a warning flag over-reliance before submission? | Running the sample inputs would have flagged 174 of the 381 over-reliance events. Among answers that passed the samples, a learned warning held out by participant flagged 68.8% of the wrong ones at a 17.8% false-alarm rate, more than a stage-only rule (difference 0.296, 95% CI 0.207 to 0.371), and reached an AUC of 0.77 held out by problem. |
@@ -151,7 +151,8 @@ script that made it. Input locations are set in [`code/config.py`](code/config.p
 | 8. Independent-oracle results | `study2_oracle_vs_aoj.py`; steps 5 and 7 run with the oracle labels | `results/oracle_vs_aoj.json`, `results/oracle_labels/*.json` |
 | 9. Recovery and selectivity | `study2_recovery.py`, `study2_selectivity.py` | `results/recovery.json`, `results/selectivity.json` |
 | 10. Problem difficulty and progress | `study2_case_vectors.py` (every program on every AOJ test case), `study2_difficulty.py` | `results/difficulty.json` |
-| 11. Figures | `study2_figures.py` | `figures/*.pdf` |
+| 11. Use of the staged design | `study2_design.py` | `results/design.json` |
+| 12. Figures | `study2_figures.py` | `figures/*.pdf` |
 | Release tables | `export_pseudonymised.py` | `data/answers.csv`, `data/decisions.csv` |
 
 `build_episode_audit.py` (log parsing) and `analyze_questionnaire.py` (questionnaire items, used for RQ3) provide
