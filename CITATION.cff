@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this software or data, please cite it using these metadata."
 type: software
-title: "Human-AI co-creation after failure: reliance, verification, and recovery"
+title: "Analysis code and data for a study of reliance on AI answers"
 abstract: "Analysis code, pseudonymised code-free data, aggregate results and figures."
 authors:
   - family-names: Muepu

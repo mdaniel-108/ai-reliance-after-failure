@@ -1,7 +1,7 @@
-# Human–AI co-creation after failure: reliance, verification, and recovery
+# Analysis code and data for a study of reliance on AI answers
 
-Analysis code, pseudonymised code-free data, aggregate results and figures for the
-manuscript *Human–AI Co-Creation After Failure: Reliance, Verification, and Recovery* (University of Aizu, Japan).
+Analysis code, pseudonymised code-free data, aggregate results and figures for a
+study of how people use AI answers after a failed attempt.
 
 The study follows every answer an AI assistant gave after a failed submission in one four-hour AI-permitted programming
 session (21 participants, 13 contest problems). Each answer with runnable code is evaluated using the judging infrastructure of
