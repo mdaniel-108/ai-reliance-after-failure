@@ -2,7 +2,7 @@ r"""Study 2 figures for the manuscript, from aggregate outputs only.
 
   python -I code/study2_figures.py
 
-Inputs: results/{results,additional_1,additional_2,additional_3,use_by_class_and_stage,additional_6}.json. Output: figures/*.pdf
+Inputs: results/{results,additional_1,additional_2,additional_3,use_by_class_and_stage,additional_6,recovery,oracle_labels/results}.json. Output: figures/*.pdf
 """
 import json, os
 import numpy as np
@@ -105,15 +105,15 @@ ks = ["0", "1", "2", "3"]; lab = ["0", "1", "2", "3+"]
 v = [pct(E5["E5_2"]["unchanged_by_k"][k]) for k in ks]
 bars(ax[0], lab, [a for a, _, _ in v], [b for _, b, _ in v], [c for _, _, c in v],
      note=[f"\n({E5['E5_2']['unchanged_by_k'][k]['k']}/{E5['E5_2']['unchanged_by_k'][k]['n']})" for k in ks])
-ax[0].set_ylim(0, 118); ax[0].set_xlabel("Earlier rejected unchanged AI submissions on the problem")
-ax[0].set_ylabel("Next answer submitted unchanged (%)"); ax[0].set_title("(a) Unchanged use")
+ax[0].set_ylim(0, 118); ax[0].set_xlabel("Earlier rejected AI submissions")
+ax[0].set_ylabel("Submitted unchanged (%)"); ax[0].set_title("(a) Unchanged use")
 E7 = json.load(open(os.path.join(O, "additional_3.json")))
 c2 = E7["V2_escalation_availability"]["up_given_available_by_k"]
 v = [pct(c2[k]) for k in ks]
 bars(ax[1], lab, [a for a, _, _ in v], [b for _, b, _ in v], [c for _, _, c in v], color=C[1], hatch=H[1],
      note=[f"\n({c2[k]['k']}/{c2[k]['n']})" for k in ks])
-ax[1].set_ylim(0, 110); ax[1].set_xlabel("Earlier rejected unchanged AI submissions on the problem")
-ax[1].set_ylabel("Moved up, where a higher stage was open (%)"); ax[1].set_title("(b) Escalation when possible")
+ax[1].set_ylim(0, 110); ax[1].set_xlabel("Earlier rejected AI submissions")
+ax[1].set_ylabel("Moved to a higher stage (%)"); ax[1].set_title("(b) Escalation when possible")
 save(fig, "F6_adaptation.pdf")
 
 # Fig. 7: loop survival (a) and what followed a rejection (b)
@@ -161,7 +161,7 @@ for a_, key, labs, col in ((ax[0], "decision_seconds_by_class", [("correct", "Co
         a_.plot([i - 0.25, i + 0.25], [d["median"]] * 2, color="black", lw=1.2)
         a_.text(i, d["q3"] + 1.2, f"{d['median']:.1f} s\n(n={d['n']})", ha="center", fontsize=6.2)
     a_.set_xticks(range(len(labs))); a_.set_xticklabels([l for _, l in labs]); a_.set_xlim(-0.6, len(labs) - 0.4)
-    a_.set_ylim(0, 45); a_.set_ylabel("Answer arrival to submission (s)")
+    a_.set_ylim(0, 45); a_.set_ylabel("Time to submission (s)")
 ax[0].set_title("(a) By answer class (median, IQR)"); ax[1].set_title("(b) By earlier rejections")
 ax[1].set_xlabel("Earlier rejected unchanged AI submissions")
 save(fig, "F9_timing.pdf")
@@ -252,3 +252,32 @@ ax.text(100 * 0.1485 + 1.5, 52, "stage-1 point", fontsize=6, color=C[1])
 ax.set_xlabel("False-alarm rate of the stage-only rule (%)"); ax.set_ylabel("Learned minus stage rule (points)")
 ax.set_xlim(0, 100); ax.set_ylim(-5, 60); ax.legend(frameon=False, fontsize=6, loc="upper right")
 save(fig, "F13_matched_fa.pdf")
+
+V = json.load(open(os.path.join(O, "recovery.json")))
+
+# problems solved over time after the first rejected AI answer
+fig, ax = plt.subplots(figsize=(4.2, 2.6))
+r = V["recovery"]; c = r["solved_within_minutes"]; n = r["n"]
+x = [float(k) for k in c if float(k) <= 120]; y = [100 * c[k] / n for k in c if float(k) <= 120]
+ax.plot(x, y, "o-", color=C[0], mfc="white", ms=3, lw=1)
+for k in ("5", "15", "120"):
+    ax.annotate(f"{100 * c[k] / n:.0f}% ({c[k]})", (float(k), 100 * c[k] / n), textcoords="offset points", xytext=(5, -9) if k != "120" else (-8, 6), fontsize=6.3, color=C[0], ha="left" if k != "120" else "right")
+ax.set_xlabel("Minutes since the first rejected AI answer"); ax.set_ylabel(f"Problems solved (% of {n})"); ax.set_ylim(0, 100); ax.set_xlim(-3, 125)
+save(fig, "F14_recovery.pdf")
+
+# what the two checks would have flagged among the over-reliance events, under both correctness sources
+fig, ax = plt.subplots(figsize=(W2 * 0.8, 1.6))
+rows = []
+for lab, p in (("AOJ verdict", "results.json"), ("Independent oracle", "oracle_labels/results.json")):
+    e = json.load(open(os.path.join(O, p)))["RQ4"]["warning_eligibility"]
+    rows.append((lab, e["over_reliance_events"], e["flagged_by_sample_check"], e["undetectable_flagged_by_model_lopo_fa20"]))
+for i, (lab, tot, a, b) in enumerate(rows):
+    left = 0
+    for j, (k, nm) in enumerate(((a, "Sample check"), (b, "Learned warning only"), (tot - a - b, "Neither"))):
+        w = 100 * k / tot
+        ax.barh(i, w, 0.55, left=left, color="white", edgecolor=(C[0], C[1], C[4])[j], hatch=(H[0], H[1], "")[j], lw=0.9, label=nm if i == 0 else None)
+        ax.text(left + w / 2, i, f"{w:.1f}% ({k})", ha="center", va="center", fontsize=6.8, bbox=dict(fc="white", ec="none", pad=1))
+        left += w
+ax.set_yticks([0, 1]); ax.set_yticklabels([f"{l}\n({t} over-reliance events)" for l, t, _, _ in rows]); ax.invert_yaxis(); ax.set_xlim(0, 100); ax.set_xlabel("Share of over-reliance events (%)")
+ax.legend(loc="lower center", bbox_to_anchor=(0.45, 1.0), ncol=3, frameon=False)
+save(fig, "F15_checks.pdf")

@@ -15,6 +15,8 @@ anonymous distributions.
 | `additional_4.json` | `code/study2_additional4.py` | Checks T1 and T2: every answer followed by a submission, and every attributed or reference answer, arrived before that submission; loops that ended with no further submission |
 | `additional_5.json` | `code/study2_additional5.py` | Check S1: same-request echo (answer compared with all participant text of the same request) and the main rates without such decisions |
 | `additional_6.json` | `code/study2_additional6.py` | Checks M1 and M2: warning rules at matched false-alarm rates; posterior predictive check of the RQ1 model |
+| `selectivity.json` | `code/study2_selectivity.py` | Selectivity (correct minus wrong answers submitted unchanged) for the attributed, single, first, last and every runnable answer, with AOJ and independent-oracle labels; answers passed over before a submission; recovery by the session time left |
+| `recovery.json` | `code/study2_recovery.py` | Problems solved after a rejected unchanged AI submission, by number of rejections, answer class and highest stage; time and submissions to the solution; comparison of the two correctness sources |
 | `use_by_class_and_stage.json` | `reproduce/use_by_class_and_stage.py` | Use by answer class; correctness, unchanged use and over-reliance by stage |
 | `within_stage.json` | `reproduce/within_participant_stage.py` | Unchanged use and over-reliance at stage 1 vs stages 2-5 within participants |
 | `oracle_vs_aoj.json` | `code/study2_oracle_vs_aoj.py` | Agreement between the AOJ verdict and the independent-oracle label of each runnable answer, per problem |

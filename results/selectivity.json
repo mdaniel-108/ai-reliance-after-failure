@@ -1,0 +1,284 @@
+{
+ "attributed": {
+  "n": 497,
+  "participants": 20,
+  "aoj": {
+   "correct": [
+    92,
+    97
+   ],
+   "wrong": [
+    376,
+    400
+   ],
+   "gap": 0.0085,
+   "ci": [
+    -0.0328,
+    0.0554
+   ]
+  },
+  "oracle": {
+   "correct": [
+    164,
+    172
+   ],
+   "wrong": [
+    304,
+    325
+   ],
+   "gap": 0.0181,
+   "ci": [
+    -0.0115,
+    0.0575
+   ]
+  }
+ },
+ "one_answer": {
+  "n": 440,
+  "participants": 20,
+  "aoj": {
+   "correct": [
+    75,
+    80
+   ],
+   "wrong": [
+    342,
+    360
+   ],
+   "gap": -0.0125,
+   "ci": [
+    -0.0574,
+    0.0392
+   ]
+  },
+  "oracle": {
+   "correct": [
+    143,
+    150
+   ],
+   "wrong": [
+    274,
+    290
+   ],
+   "gap": 0.0085,
+   "ci": [
+    -0.0193,
+    0.0511
+   ]
+  }
+ },
+ "last_answer": {
+  "n": 499,
+  "participants": 20,
+  "aoj": {
+   "correct": [
+    92,
+    97
+   ],
+   "wrong": [
+    377,
+    402
+   ],
+   "gap": 0.0106,
+   "ci": [
+    -0.0321,
+    0.0592
+   ]
+  },
+  "oracle": {
+   "correct": [
+    164,
+    173
+   ],
+   "wrong": [
+    305,
+    326
+   ],
+   "gap": 0.0124,
+   "ci": [
+    -0.0239,
+    0.056
+   ]
+  }
+ },
+ "first_answer": {
+  "n": 499,
+  "participants": 20,
+  "aoj": {
+   "correct": [
+    75,
+    84
+   ],
+   "wrong": [
+    345,
+    415
+   ],
+   "gap": 0.0615,
+   "ci": [
+    -0.0222,
+    0.1624
+   ]
+  },
+  "oracle": {
+   "correct": [
+    145,
+    157
+   ],
+   "wrong": [
+    275,
+    342
+   ],
+   "gap": 0.1195,
+   "ci": [
+    0.044,
+    0.2154
+   ]
+  }
+ },
+ "every_answer": {
+  "n": 577,
+  "participants": 20,
+  "aoj": {
+   "correct": [
+    92,
+    101
+   ],
+   "wrong": [
+    380,
+    476
+   ],
+   "gap": 0.1126,
+   "ci": [
+    0.0244,
+    0.2154
+   ]
+  },
+  "oracle": {
+   "correct": [
+    166,
+    180
+   ],
+   "wrong": [
+    306,
+    397
+   ],
+   "gap": 0.1514,
+   "ci": [
+    0.0709,
+    0.2478
+   ]
+  }
+ },
+ "passed_over": {
+  "n": 577,
+  "participants": 20,
+  "aoj": {
+   "correct": [
+    4,
+    101
+   ],
+   "wrong": [
+    74,
+    476
+   ],
+   "gap": -0.1159,
+   "ci": [
+    -0.2091,
+    -0.0329
+   ]
+  },
+  "oracle": {
+   "correct": [
+    7,
+    180
+   ],
+   "wrong": [
+    71,
+    397
+   ],
+   "gap": -0.14,
+   "ci": [
+    -0.2365,
+    -0.0545
+   ]
+  },
+  "by_class": {
+   "correct": [
+    4,
+    101
+   ],
+   "wrong_detectable": [
+    51,
+    236
+   ],
+   "wrong_undetectable": [
+    23,
+    240
+   ]
+  },
+  "n_passed": 78,
+  "passed_participants": 14,
+  "passed_submitted_unchanged": 3
+ },
+ "mixed": {
+  "aoj": {
+   "several": 59,
+   "mixed": 13,
+   "participants": 6,
+   "last_correct": 13,
+   "submitted_last": 13
+  },
+  "oracle": {
+   "several": 59,
+   "mixed": 16,
+   "participants": 6,
+   "last_correct": 16,
+   "submitted_last": 15
+  }
+ },
+ "recovery_time_left": {
+  "by_left": {
+   "under_30": {
+    "k": 4,
+    "n": 15,
+    "rate": 0.2667,
+    "lo": 0.05,
+    "hi": 0.5333,
+    "participants": 9
+   },
+   "30_or_more": {
+    "k": 88,
+    "n": 94,
+    "rate": 0.9362,
+    "lo": 0.8592,
+    "hi": 0.9897,
+    "participants": 19
+   }
+  },
+  "minutes_left": {
+   "unsolved": [
+    7.2,
+    17.4,
+    75.4
+   ],
+   "solved": [
+    73.0,
+    116.3,
+    146.7
+   ]
+  },
+  "failed_submissions_after": {
+   "unsolved": [
+    1.0,
+    2.0,
+    5.0
+   ],
+   "solved": [
+    1.0,
+    2.0,
+    4.2
+   ]
+  },
+  "no_further_submission": 4
+ }
+}
