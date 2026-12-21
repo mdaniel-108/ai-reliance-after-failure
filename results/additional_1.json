@@ -91,9 +91,8 @@
      "over_reliance": 381,
      "appropriate_use": 90,
      "appropriate_rejection": 17,
-     "corrective_adaptation": 2,
      "under_reliance": 3,
-     "damaging_adaptation": 4
+     "verdict_mismatch": 6
     }
    },
    "judge_tle_ok": {
@@ -128,9 +127,8 @@
      "over_reliance": 251,
      "appropriate_use": 71,
      "appropriate_rejection": 14,
-     "corrective_adaptation": 2,
      "under_reliance": 3,
-     "damaging_adaptation": 3
+     "verdict_mismatch": 5
     }
    },
    "judge_tle_ok": {

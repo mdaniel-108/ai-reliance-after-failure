@@ -93,12 +93,12 @@
     "appropriate_use": 163,
     "all": {
      "over_reliance": 306,
-     "corrective_adaptation": 3,
      "appropriate_use": 163,
      "appropriate_rejection": 16,
-     "damaging_adaptation": 5,
+     "damaging_adaptation": 1,
      "under_reliance": 3,
-     "alternative_correct_solution": 1
+     "alternative_correct_solution": 1,
+     "verdict_mismatch": 7
     }
    },
    "judge_tle_ok": {
@@ -135,11 +135,10 @@
     "appropriate_use": 78,
     "all": {
      "over_reliance": 244,
-     "corrective_adaptation": 3,
      "appropriate_use": 78,
      "appropriate_rejection": 14,
      "under_reliance": 3,
-     "damaging_adaptation": 2
+     "verdict_mismatch": 5
     }
    },
    "judge_tle_ok": {

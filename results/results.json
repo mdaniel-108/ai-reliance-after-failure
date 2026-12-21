@@ -256,9 +256,8 @@
    "over_reliance": 381,
    "appropriate_use": 90,
    "appropriate_rejection": 17,
-   "corrective_adaptation": 2,
    "under_reliance": 3,
-   "damaging_adaptation": 4
+   "verdict_mismatch": 6
   },
   "rate_over_reliance": {
    "k": 381,
@@ -290,22 +289,6 @@
    "rate": 0.0342,
    "lo": 0.0178,
    "hi": 0.0612,
-   "participants": 20
-  },
-  "rate_corrective_adaptation": {
-   "k": 2,
-   "n": 497,
-   "rate": 0.004,
-   "lo": 0.0,
-   "hi": 0.0094,
-   "participants": 20
-  },
-  "rate_damaging_adaptation": {
-   "k": 4,
-   "n": 497,
-   "rate": 0.008,
-   "lo": 0.0021,
-   "hi": 0.0148,
    "participants": 20
   },
   "rate_alternative_correct_solution": {
@@ -435,6 +418,30 @@
     "not_used": 19,
     "adapted": 10
    }
+  },
+  "rate_corrective_adaptation": {
+   "k": 0,
+   "n": 497,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "participants": 20
+  },
+  "rate_damaging_adaptation": {
+   "k": 0,
+   "n": 497,
+   "rate": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "participants": 20
+  },
+  "rate_verdict_mismatch": {
+   "k": 6,
+   "n": 497,
+   "rate": 0.0121,
+   "lo": 0.005,
+   "hi": 0.0182,
+   "participants": 20
   }
  },
  "RQ3": {

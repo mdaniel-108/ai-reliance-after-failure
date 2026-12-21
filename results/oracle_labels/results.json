@@ -256,12 +256,12 @@
   },
   "categories": {
    "over_reliance": 306,
-   "corrective_adaptation": 3,
    "appropriate_use": 163,
    "appropriate_rejection": 16,
-   "damaging_adaptation": 5,
+   "damaging_adaptation": 1,
    "under_reliance": 3,
-   "alternative_correct_solution": 1
+   "alternative_correct_solution": 1,
+   "verdict_mismatch": 7
   },
   "rate_over_reliance": {
    "k": 306,
@@ -293,22 +293,6 @@
    "rate": 0.0322,
    "lo": 0.0153,
    "hi": 0.0583,
-   "participants": 20
-  },
-  "rate_corrective_adaptation": {
-   "k": 3,
-   "n": 497,
-   "rate": 0.006,
-   "lo": 0.0,
-   "hi": 0.0131,
-   "participants": 20
-  },
-  "rate_damaging_adaptation": {
-   "k": 5,
-   "n": 497,
-   "rate": 0.0101,
-   "lo": 0.0022,
-   "hi": 0.0192,
    "participants": 20
   },
   "rate_alternative_correct_solution": {

@@ -76,6 +76,8 @@ for x in D:
 
 def category(r):
     used = r["use"] in ("unchanged", "adapted")
+    if r["use"] == "unchanged" and r["next_correct"] != (r["cls"] == "correct"):
+        return "verdict_mismatch"  # the AOJ verdict of the answer and the contest judge's verdict of the submission differ
     if r["cls"] != "correct":
         return ("corrective_adaptation" if r["next_correct"] else "over_reliance") if used else "appropriate_rejection"
     if used:
@@ -90,7 +92,8 @@ check("RQ2 ambiguous decisions", sum(1 for x in D if x["attribution_rule"] == "a
 t18 = collections.Counter(f"{r['cls']}|{r['use']}|{'next_correct' if r['next_correct'] else 'next_not_correct'}" for r in R)
 check("RQ2 answer class x use x next submission table", dict(t18), r2["table_18"])
 check("RQ2 reliance categories", dict(collections.Counter(r["category"] for r in R)), r2["categories"])
-for cat in ("over_reliance", "under_reliance", "appropriate_use", "appropriate_rejection"):
+for cat in ("over_reliance", "under_reliance", "appropriate_use", "appropriate_rejection", "verdict_mismatch",
+            "corrective_adaptation", "damaging_adaptation"):
     check(f"RQ2 rate {cat} k/n", kn(R, lambda r: r["category"] == cat), {k: r2[f"rate_{cat}"][k] for k in ("k", "n")})
 for cl in ("wrong_detectable", "wrong_undetectable", "correct"):
     rows = [r for r in R if r["cls"] == cl]

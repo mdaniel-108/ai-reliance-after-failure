@@ -97,6 +97,9 @@ def main():
                 out["appropriate_use" if ok else "over_reliance"] += 1
                 continue
             wrong = r.cls != "correct"
+            if r.use == "unchanged" and r.next_ok_oracle == wrong:
+                out["verdict_mismatch"] += 1
+                continue
             if wrong:
                 out[("corrective_adaptation" if r.next_ok_oracle else "over_reliance") if u else "appropriate_rejection"] += 1
             else:

@@ -22,7 +22,7 @@ whose name marks the code as AI-generated.
 | [`data/`](data/) | Pseudonymised, code-free tables: `answers.csv` (895 answers) and `decisions.csv` (499 decisions) |
 | [`results/`](results/) | Aggregate JSON outputs of every analysis, including the AOJ validation (`results/aoj_validation.json`) |
 | [`figures/`](figures/) | The manuscript figures (PDF, with PNG copies for viewing) |
-| [`reproduce/`](reproduce/) | Standard-library scripts that recompute the RQ1 and RQ2 counts, the selectivity and the results by problem difficulty from `data/` and check them against `results/` |
+| [`reproduce/`](reproduce/) | Standard-library scripts that recompute the RQ1 and RQ2 counts, the selectivity (overall and within stages) and the results by problem difficulty from `data/` and check them against `results/` |
 
 ## Research questions and main results
 
@@ -31,9 +31,9 @@ All numbers below are in [`results/results.json`](results/results.json) unless a
 | | Question | Result |
 |---|---|---|
 | RQ1 | How often is the AI's answer after a failure correct? | AOJ accepted 101 of 587 scorable answers (17.2%, 95% CI 14.7–19.9). Of the 486 wrong answers, 246 failed the statement's own sample inputs and 240 passed them. Correctness was higher from assistant stage 2 on, whether or not a PDF was in the conversation: at stage 2, 23 of 79 answers with a PDF (29.1%) and 28 of 92 without one (30.4%) were correct. PDF attachment opened at the sixth request on a problem, together with stage 2: 0 of 895 earlier requests and 421 of 872 later ones had a PDF, while at least 466 of the 895 already contained the statement as text (`results/design.json`). |
-| RQ2 | Do participants rely on the answer appropriately? | At submission, correct and wrong answers were submitted unchanged at similar rates (92 of 97 and 376 of 400), a selectivity of 0.8 percentage points (95% CI −3.3 to 5.5). Over every runnable answer followed by a submission, selectivity was 11.3 points (95% CI 2.4 to 21.5), since participants passed over 78 answers by asking again, 74 of them wrong (`results/selectivity.json`). Over-reliance (a wrong answer used, next submission still wrong) covered 381 of 497 decisions (76.7%, 95% CI 72.1–80.4); under-reliance covered 3. Unchanged use was similar at every level of problem difficulty (94.7%, 92.5% and 94.8% at low, medium and high difficulty, rated by the contest organizers). Of the 376 wrong answers submitted unchanged, 147 passed more AOJ test cases than the failed program (39.1%), 130 the same number and 99 fewer; 146 failed a case that the failed program had passed (`results/difficulty.json`). |
+| RQ2 | Do participants rely on the answer appropriately? | At submission, correct and wrong answers were submitted unchanged at similar rates (92 of 97 and 376 of 400), a selectivity of 0.8 percentage points (95% CI −3.3 to 5.5), and 0.0 points (95% CI −6.5 to 6.6) after adjusting for the stage. Over every runnable answer followed by a submission, selectivity was 11.3 points (95% CI 2.4 to 21.5), since participants passed over 78 answers by asking again, 74 of them wrong (`results/selectivity.json`). Adjusted for the stage, it was 8.6 points (95% CI −1.1 to 21.2), and wrong answers that failed a sample were passed over more often than wrong answers that passed the samples (8.9 points, 95% CI 3.1 to 17.2; `results/stage_adjusted.json`). Over-reliance (a wrong answer used, next submission still wrong) covered 381 of 497 decisions (76.7%, 95% CI 72.1–80.4); under-reliance covered 3. In 6 decisions with unchanged use, the AOJ verdict of the answer and the contest judge's verdict of the submission differed (`verdict_mismatch`). Unchanged use was similar at every level of problem difficulty (94.7%, 92.5% and 94.8% at low, medium and high difficulty, rated by the contest organizers). Of the 376 wrong answers submitted unchanged, 147 passed more AOJ test cases than the failed program (39.1%), 130 the same number and 99 fewer; 146 failed a case that the failed program had passed (`results/difficulty.json`). |
 | RQ3 | Does self-reported checking match behavior? | Five questionnaire items compared with logged behavior for 19 participants (`results/results.json`, key `RQ3`; correlations only, no responses). |
-| RQ4 | Can a warning flag over-reliance before submission? | Running the sample inputs would have flagged 174 of the 381 over-reliance events. Among answers that passed the samples, a learned warning held out by participant flagged 68.8% of the wrong ones at a 17.8% false-alarm rate, more than a stage-only rule (difference 0.296, 95% CI 0.207 to 0.371), and reached an AUC of 0.77 held out by problem. |
+| RQ4 | Can a warning flag over-reliance before submission? | Running the sample inputs would have flagged 174 of the 381 over-reliance events. Among answers that passed the samples, a learned warning held out by participant flagged 68.8% of the wrong ones at a 17.8% false-alarm rate, more than a stage-only rule (difference 0.296, 95% CI 0.207 to 0.371), and reached an AUC of 0.77 held out by problem. Without problems 10 and 11 the difference was 0.169 (95% CI 0.057 to 0.266). With the labels of the independent oracle, the warning did not exceed the stage-only rule (`results/stage_adjusted.json`). |
 | RQ5 | What happens after the judge rejects an AI answer? | After 378 rejected unchanged submissions, unchanged use stayed high (170 of 178 decisions with three or more earlier rejections, `results/additional_1.json`). Of the 109 participant–problem pairs with such a rejection, 92 were later solved (84.4%, 95% CI 71.6 to 94.1), after a median of 6.5 minutes (`results/recovery.json`). |
 
 Two minimum-size gates were not met: G1 (only 9 adapted decisions, against a minimum of 50) and G2 (the under-reliance cell held 3
@@ -112,13 +112,17 @@ From the released files (Python 3.9 or later, standard library only):
 python reproduce/reproduce_rq1_rq2.py
 ```
 
-The script rebuilds the answer classes and the reliance categories from `data/` and checks 34 counts, numerators and
+The script rebuilds the answer classes and the reliance categories from `data/` and checks 37 counts, numerators and
 denominators against `results/results.json` (bootstrap intervals are not recomputed, because they depend on the order
-of participants). Expected last line: `34 of 34 checks match results/results.json`.
+of participants). Expected last line: `37 of 37 checks match results/results.json`.
 
 `python reproduce/selectivity.py` (standard library) recomputes the AOJ-based selectivity for four units of analysis (the
 attributed answer, decisions with exactly one runnable answer, the last runnable answer and every runnable answer) and
 checks it against `results/selectivity.json`. Expected last line: `4 of 4 units match results/selectivity.json`.
+
+`python reproduce/stage_adjusted.py` (standard library) recomputes selectivity within each stage, the stage-adjusted differences and the
+answers passed over, and checks them against `results/stage_adjusted.json`. Expected last line:
+`16 of 16 rows match results/stage_adjusted.json`.
 
 `python reproduce/difficulty.py` (standard library) recomputes, per level of problem difficulty, the correct answers under
 AOJ, unchanged use and over-reliance, and checks them against `results/difficulty.json`. Expected last line:
@@ -152,7 +156,8 @@ script that made it. Input locations are set in [`code/config.py`](code/config.p
 | 9. Recovery and selectivity | `study2_recovery.py`, `study2_selectivity.py` | `results/recovery.json`, `results/selectivity.json` |
 | 10. Problem difficulty and progress | `study2_case_vectors.py` (every program on every AOJ test case), `study2_difficulty.py` | `results/difficulty.json` |
 | 11. Use of the staged design | `study2_design.py` | `results/design.json` |
-| 12. Figures | `study2_figures.py` | `figures/*.pdf` |
+| 12. Within-stage selectivity, warning without problems 10 and 11, predicted correctness by stage | `study2_stage_adjusted.py` | `results/stage_adjusted.json` |
+| 13. Figures | `study2_figures.py` | `figures/*.pdf` |
 | Release tables | `export_pseudonymised.py` | `data/answers.csv`, `data/decisions.csv` |
 
 `build_episode_audit.py` (log parsing) and `analyze_questionnaire.py` (questionnaire items, used for RQ3) provide
@@ -167,7 +172,8 @@ in the two writer scripts `_mk.py` and `_mk_x.py` only the first docstring line,
 
 - Source code written by participants, prompts, assistant answers, editor events and timestamps.
 - Judge submission IDs, account IDs and the questionnaire responses.
-- The problem statements (contest copyright), the AOJ test data (downloadable from AOJ) and the per-program AOJ verdicts.
+- The problem statements (contest copyright), the AOJ test data (downloadable from AOJ) and the full AOJ verdict of each program. The tables show whether AOJ accepted an answer
+  and whether it exceeded the time limit.
 - The manuscript itself.
 
 ## Ethics

@@ -1,0 +1,753 @@
+{
+ "selection": {
+  "aoj": {
+   "submission_level": {
+    "1": {
+     "yes": [
+      13,
+      14
+     ],
+     "no": [
+      209,
+      223
+     ],
+     "difference": -0.0086,
+     "ci": [
+      -0.1218,
+      0.1034
+     ]
+    },
+    "2": {
+     "yes": [
+      49,
+      51
+     ],
+     "no": [
+      98,
+      104
+     ],
+     "difference": 0.0185,
+     "ci": [
+      -0.0472,
+      0.0769
+     ]
+    },
+    "3+": {
+     "yes": [
+      30,
+      32
+     ],
+     "no": [
+      69,
+      73
+     ],
+     "difference": -0.0077,
+     "ci": [
+      -0.074,
+      0.0643
+     ]
+    },
+    "pooled": {
+     "difference": 0.0085,
+     "ci": [
+      -0.0328,
+      0.0554
+     ]
+    },
+    "stage_adjusted": {
+     "difference": 0.0,
+     "ci": [
+      -0.0649,
+      0.0663
+     ]
+    }
+   },
+   "answer_level": {
+    "1": {
+     "yes": [
+      13,
+      15
+     ],
+     "no": [
+      211,
+      279
+     ],
+     "difference": 0.1104,
+     "ci": [
+      -0.0842,
+      0.3344
+     ]
+    },
+    "2": {
+     "yes": [
+      49,
+      51
+     ],
+     "no": [
+      100,
+      118
+     ],
+     "difference": 0.1133,
+     "ci": [
+      0.0137,
+      0.2184
+     ]
+    },
+    "3+": {
+     "yes": [
+      30,
+      35
+     ],
+     "no": [
+      69,
+      79
+     ],
+     "difference": -0.0163,
+     "ci": [
+      -0.1568,
+      0.1451
+     ]
+    },
+    "pooled": {
+     "difference": 0.1126,
+     "ci": [
+      0.0244,
+      0.2154
+     ]
+    },
+    "stage_adjusted": {
+     "difference": 0.0862,
+     "ci": [
+      -0.0115,
+      0.2123
+     ]
+    }
+   },
+   "passed_over": {
+    "1": {
+     "yes": [
+      56,
+      279
+     ],
+     "no": [
+      1,
+      15
+     ],
+     "difference": 0.1341,
+     "ci": [
+      -0.051,
+      0.2981
+     ]
+    },
+    "2": {
+     "yes": [
+      12,
+      118
+     ],
+     "no": [
+      0,
+      51
+     ],
+     "difference": 0.1017,
+     "ci": [
+      0.0256,
+      0.1966
+     ]
+    },
+    "3+": {
+     "yes": [
+      6,
+      79
+     ],
+     "no": [
+      3,
+      35
+     ],
+     "difference": -0.0098,
+     "ci": [
+      -0.149,
+      0.134
+     ]
+    },
+    "pooled": {
+     "difference": 0.1159,
+     "ci": [
+      0.0329,
+      0.2091
+     ]
+    },
+    "stage_adjusted": {
+     "difference": 0.0962,
+     "ci": [
+      0.009,
+      0.1959
+     ]
+    }
+   }
+  },
+  "oracle": {
+   "submission_level": {
+    "1": {
+     "yes": [
+      39,
+      41
+     ],
+     "no": [
+      183,
+      196
+     ],
+     "difference": 0.0175,
+     "ci": [
+      -0.0341,
+      0.0841
+     ]
+    },
+    "2": {
+     "yes": [
+      73,
+      77
+     ],
+     "no": [
+      74,
+      78
+     ],
+     "difference": -0.0007,
+     "ci": [
+      -0.0674,
+      0.069
+     ]
+    },
+    "3+": {
+     "yes": [
+      52,
+      54
+     ],
+     "no": [
+      47,
+      51
+     ],
+     "difference": 0.0414,
+     "ci": [
+      -0.0071,
+      0.1322
+     ]
+    },
+    "pooled": {
+     "difference": 0.0181,
+     "ci": [
+      -0.0115,
+      0.0575
+     ]
+    },
+    "stage_adjusted": {
+     "difference": 0.0169,
+     "ci": [
+      -0.0144,
+      0.0631
+     ]
+    }
+   },
+   "answer_level": {
+    "1": {
+     "yes": [
+      40,
+      44
+     ],
+     "no": [
+      184,
+      250
+     ],
+     "difference": 0.1731,
+     "ci": [
+      0.0657,
+      0.2999
+     ]
+    },
+    "2": {
+     "yes": [
+      74,
+      80
+     ],
+     "no": [
+      75,
+      89
+     ],
+     "difference": 0.0823,
+     "ci": [
+      -0.0347,
+      0.2
+     ]
+    },
+    "3+": {
+     "yes": [
+      52,
+      56
+     ],
+     "no": [
+      47,
+      58
+     ],
+     "difference": 0.1182,
+     "ci": [
+      -0.0148,
+      0.2535
+     ]
+    },
+    "pooled": {
+     "difference": 0.1514,
+     "ci": [
+      0.0709,
+      0.2478
+     ]
+    },
+    "stage_adjusted": {
+     "difference": 0.1357,
+     "ci": [
+      0.0581,
+      0.2347
+     ]
+    }
+   },
+   "passed_over": {
+    "1": {
+     "yes": [
+      54,
+      250
+     ],
+     "no": [
+      3,
+      44
+     ],
+     "difference": 0.1478,
+     "ci": [
+      0.0479,
+      0.2514
+     ]
+    },
+    "2": {
+     "yes": [
+      10,
+      89
+     ],
+     "no": [
+      2,
+      80
+     ],
+     "difference": 0.0874,
+     "ci": [
+      -0.012,
+      0.2048
+     ]
+    },
+    "3+": {
+     "yes": [
+      7,
+      58
+     ],
+     "no": [
+      2,
+      56
+     ],
+     "difference": 0.085,
+     "ci": [
+      -0.0435,
+      0.2069
+     ]
+    },
+    "pooled": {
+     "difference": 0.14,
+     "ci": [
+      0.0545,
+      0.2365
+     ]
+    },
+    "stage_adjusted": {
+     "difference": 0.1177,
+     "ci": [
+      0.0421,
+      0.2144
+     ]
+    }
+   }
+  },
+  "passed_over_wrong": {
+   "observed": 74,
+   "n": 78,
+   "expected_from_stage": 68.7,
+   "by_stage": {
+    "1": 57,
+    "2": 12,
+    "3+": 9
+   }
+  },
+  "wrong_answers_passed_over_by_sample_result": {
+   "1": {
+    "yes": [
+     45,
+     185
+    ],
+    "no": [
+     11,
+     94
+    ],
+    "difference": 0.1262,
+    "ci": [
+     0.0515,
+     0.207
+    ]
+   },
+   "2": {
+    "yes": [
+     3,
+     27
+    ],
+    "no": [
+     9,
+     91
+    ],
+    "difference": 0.0122,
+    "ci": [
+     -0.0784,
+     0.1647
+    ]
+   },
+   "3+": {
+    "yes": [
+     3,
+     24
+    ],
+    "no": [
+     3,
+     55
+    ],
+    "difference": 0.0705,
+    "ci": [
+     -0.038,
+     0.3077
+    ]
+   },
+   "pooled": {
+    "difference": 0.1203,
+    "ci": [
+     0.0414,
+     0.2215
+    ]
+   },
+   "stage_adjusted": {
+    "difference": 0.0887,
+    "ci": [
+     0.0313,
+     0.1715
+    ]
+   }
+  },
+  "stage1_wrong_passed_over": {
+   "next_request_opens_a_stage": [
+    16,
+    68
+   ],
+   "other": [
+    40,
+    211
+   ]
+  }
+ },
+ "warning": {
+  "aoj_all": {
+   "answers": 341,
+   "wrong": 240,
+   "participants": 19,
+   "problems": 11,
+   "test": {
+    "difference": 0.2958,
+    "lo": 0.207,
+    "hi": 0.371,
+    "met": true
+   },
+   "leave_one_participant_out": {
+    "hgb_fa20": {
+     "auc": 0.8152,
+     "hit": 0.6875,
+     "false_alarm": 0.1782,
+     "precision": 0.9016,
+     "warnings_per_answer": 0.5367
+    },
+    "stage_fa20": {
+     "auc": 0.5549,
+     "hit": 0.3917,
+     "false_alarm": 0.1485,
+     "precision": 0.8624,
+     "warnings_per_answer": 0.3196
+    }
+   },
+   "leave_one_problem_out": {
+    "hgb_fa20": {
+     "auc": 0.7679,
+     "hit": 0.6125,
+     "false_alarm": 0.1782,
+     "precision": 0.8909,
+     "warnings_per_answer": 0.4839
+    },
+    "stage_fa20": {
+     "auc": 0.4552,
+     "hit": 0.3917,
+     "false_alarm": 0.1485,
+     "precision": 0.8624,
+     "warnings_per_answer": 0.3196
+    }
+   }
+  },
+  "aoj_without_10_11": {
+   "answers": 211,
+   "wrong": 130,
+   "participants": 17,
+   "problems": 9,
+   "test": {
+    "difference": 0.1692,
+    "lo": 0.0571,
+    "hi": 0.2655,
+    "met": true
+   },
+   "leave_one_participant_out": {
+    "hgb_fa20": {
+     "auc": 0.7801,
+     "hit": 0.6462,
+     "false_alarm": 0.2099,
+     "precision": 0.8317,
+     "warnings_per_answer": 0.4787
+    },
+    "stage_fa20": {
+     "auc": 0.5658,
+     "hit": 0.4769,
+     "false_alarm": 0.1852,
+     "precision": 0.8052,
+     "warnings_per_answer": 0.3649
+    }
+   },
+   "leave_one_problem_out": {
+    "hgb_fa20": {
+     "auc": 0.7259,
+     "hit": 0.5769,
+     "false_alarm": 0.1852,
+     "precision": 0.8333,
+     "warnings_per_answer": 0.4265
+    },
+    "stage_fa20": {
+     "auc": 0.4951,
+     "hit": 0.4308,
+     "false_alarm": 0.1852,
+     "precision": 0.7887,
+     "warnings_per_answer": 0.3365
+    }
+   }
+  },
+  "oracle_all": {
+   "answers": 341,
+   "wrong": 161,
+   "participants": 18,
+   "problems": 11,
+   "test": {
+    "difference": -0.0932,
+    "lo": -0.2439,
+    "hi": 0.006,
+    "met": false
+   },
+   "leave_one_participant_out": {
+    "hgb_fa20": {
+     "auc": 0.6182,
+     "hit": 0.3106,
+     "false_alarm": 0.1889,
+     "precision": 0.5952,
+     "warnings_per_answer": 0.2463
+    },
+    "stage_fa20": {
+     "auc": 0.4992,
+     "hit": 0.4037,
+     "false_alarm": 0.2444,
+     "precision": 0.5963,
+     "warnings_per_answer": 0.3196
+    }
+   },
+   "leave_one_problem_out": {
+    "hgb_fa20": {
+     "auc": 0.4912,
+     "hit": 0.0745,
+     "false_alarm": 0.2278,
+     "precision": 0.2264,
+     "warnings_per_answer": 0.1554
+    },
+    "stage_fa20": {
+     "auc": 0.4279,
+     "hit": 0.0373,
+     "false_alarm": 0.1889,
+     "precision": 0.15,
+     "warnings_per_answer": 0.1173
+    }
+   }
+  },
+  "oracle_without_10_11": {
+   "answers": 211,
+   "wrong": 125,
+   "participants": 17,
+   "problems": 9,
+   "test": {
+    "difference": 0.08,
+    "lo": -0.0227,
+    "hi": 0.1793,
+    "met": false
+   },
+   "leave_one_participant_out": {
+    "hgb_fa20": {
+     "auc": 0.7342,
+     "hit": 0.544,
+     "false_alarm": 0.1977,
+     "precision": 0.8,
+     "warnings_per_answer": 0.4028
+    },
+    "stage_fa20": {
+     "auc": 0.5272,
+     "hit": 0.464,
+     "false_alarm": 0.2209,
+     "precision": 0.7532,
+     "warnings_per_answer": 0.3649
+    }
+   },
+   "leave_one_problem_out": {
+    "hgb_fa20": {
+     "auc": 0.6758,
+     "hit": 0.424,
+     "false_alarm": 0.2093,
+     "precision": 0.7465,
+     "warnings_per_answer": 0.3365
+    },
+    "stage_fa20": {
+     "auc": 0.47,
+     "hit": 0.464,
+     "false_alarm": 0.2209,
+     "precision": 0.7532,
+     "warnings_per_answer": 0.3649
+    }
+   }
+  }
+ },
+ "correctness_by_stage": {
+  "with_failure_intercept": {
+   "divergences": 0,
+   "odds_ratios": {
+    "stage_2": [
+     42.56,
+     15.36,
+     147.63
+    ],
+    "stage_3plus": [
+     70.19,
+     21.23,
+     284.47
+    ],
+    "provider_anthropic": [
+     0.39,
+     0.15,
+     0.93
+    ],
+    "provider_google": [
+     0.97,
+     0.27,
+     3.19
+    ],
+    "severity": [
+     2.36,
+     0.74,
+     7.8
+    ]
+   },
+   "predicted_correct_percent": {
+    "1": [
+     4.6,
+     3.0,
+     6.5
+    ],
+    "2": [
+     33.1,
+     27.0,
+     39.6
+    ],
+    "3+": [
+     39.5,
+     31.1,
+     47.9
+    ]
+   },
+   "difference_from_stage_1_points": {
+    "2": [
+     28.5,
+     22.0,
+     35.3
+    ],
+    "3+": [
+     34.9,
+     26.2,
+     43.4
+    ]
+   }
+  },
+  "without_failure_intercept": {
+   "divergences": 0,
+   "odds_ratios": {
+    "stage_2": [
+     20.59,
+     10.05,
+     47.69
+    ],
+    "stage_3plus": [
+     30.51,
+     12.98,
+     77.11
+    ],
+    "provider_anthropic": [
+     0.44,
+     0.22,
+     0.87
+    ],
+    "provider_google": [
+     0.9,
+     0.32,
+     2.41
+    ],
+    "severity": [
+     2.55,
+     1.06,
+     6.38
+    ]
+   },
+   "predicted_correct_percent": {
+    "1": [
+     4.4,
+     2.8,
+     6.5
+    ],
+    "2": [
+     33.2,
+     26.9,
+     39.8
+    ],
+    "3+": [
+     39.7,
+     31.4,
+     47.9
+    ]
+   },
+   "difference_from_stage_1_points": {
+    "2": [
+     28.7,
+     22.2,
+     35.7
+    ],
+    "3+": [
+     35.2,
+     26.6,
+     43.7
+    ]
+   }
+  }
+ }
+}

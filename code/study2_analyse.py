@@ -155,6 +155,8 @@ def main():
 
     def cat(r):
         u = r.use in ("unchanged", "adapted")
+        if r.use == "unchanged" and r.next_correct != (r.cls == "correct"):
+            return "verdict_mismatch"  # used unchanged, but the answer and the submission got different verdicts
         if r.cls != "correct":
             return ("corrective_adaptation" if r.next_correct else "over_reliance") if u else "appropriate_rejection"
         if u:
@@ -166,7 +168,7 @@ def main():
                        for (c, u, nc), v in R.groupby(["cls", "use", "next_correct"]).size().items()}
     rq2["categories"] = dict(collections.Counter(R.category))
     for c in ("over_reliance", "under_reliance", "appropriate_use", "appropriate_rejection", "corrective_adaptation",
-              "damaging_adaptation", "alternative_correct_solution"):
+              "damaging_adaptation", "verdict_mismatch", "alternative_correct_solution"):
         R[c] = R.category == c
         rq2[f"rate_{c}"] = boot_rate(R, c)
     R["used_unchanged"] = R.use == "unchanged"
