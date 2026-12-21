@@ -1,8 +1,7 @@
-# Reliance on AI programming assistance after failure
+# Human–AI co-creation in programming: reliance and verification after failure
 
 Analysis code, pseudonymised code-free data, aggregate results and figures for the
-manuscript *Reliance on AI Programming Assistance After Failure: Evidence From Logged Decisions and External
-Verification* (University of Aizu, Japan).
+manuscript *Human–AI Co-Creation in Programming: Reliance and Verification After Failure* (University of Aizu, Japan).
 
 The study follows every answer an AI assistant gave after a failed submission in one four-hour AI-permitted programming
 session (21 participants, 13 contest problems). Each answer with runnable code is evaluated using the judging infrastructure of
@@ -23,7 +22,7 @@ whose name marks the code as AI-generated.
 | [`data/`](data/) | Pseudonymised, code-free tables: `answers.csv` (895 answers) and `decisions.csv` (499 decisions) |
 | [`results/`](results/) | Aggregate JSON outputs of every analysis, including the AOJ validation (`results/aoj_validation.json`) |
 | [`figures/`](figures/) | The manuscript figures (PDF, with PNG copies for viewing) |
-| [`reproduce/`](reproduce/) | Standard-library scripts that recompute the RQ1 and RQ2 counts and the selectivity from `data/` and check them against `results/` |
+| [`reproduce/`](reproduce/) | Standard-library scripts that recompute the RQ1 and RQ2 counts, the selectivity and the results by problem difficulty from `data/` and check them against `results/` |
 
 ## Research questions and main results
 
@@ -32,7 +31,7 @@ All numbers below are in [`results/results.json`](results/results.json) unless a
 | | Question | Result |
 |---|---|---|
 | RQ1 | How often is the AI's answer after a failure correct? | AOJ accepted 101 of 587 scorable answers (17.2%, 95% CI 14.7–19.9). Of the 486 wrong answers, 246 failed the statement's own sample inputs and 240 passed them. |
-| RQ2 | Do participants rely on the answer appropriately? | At submission, correct and wrong answers were submitted unchanged at similar rates (92 of 97 and 376 of 400), a selectivity of 0.8 percentage points (95% CI −3.3 to 5.5). Over every runnable answer followed by a submission, selectivity was 11.3 points (95% CI 2.4 to 21.5), since participants passed over 78 answers by asking again, 74 of them wrong (`results/selectivity.json`). Over-reliance (a wrong answer used, next submission still wrong) covered 381 of 497 decisions (76.7%, 95% CI 72.1–80.4); under-reliance covered 3. |
+| RQ2 | Do participants rely on the answer appropriately? | At submission, correct and wrong answers were submitted unchanged at similar rates (92 of 97 and 376 of 400), a selectivity of 0.8 percentage points (95% CI −3.3 to 5.5). Over every runnable answer followed by a submission, selectivity was 11.3 points (95% CI 2.4 to 21.5), since participants passed over 78 answers by asking again, 74 of them wrong (`results/selectivity.json`). Over-reliance (a wrong answer used, next submission still wrong) covered 381 of 497 decisions (76.7%, 95% CI 72.1–80.4); under-reliance covered 3. Unchanged use was similar at every level of problem difficulty (94.7%, 92.5% and 94.8% at low, medium and high difficulty, rated by the contest organizers). Of the 376 wrong answers submitted unchanged, 147 passed more AOJ test cases than the failed program (39.1%), 130 the same number and 99 fewer; 146 failed a case that the failed program had passed (`results/difficulty.json`). |
 | RQ3 | Does self-reported checking match behavior? | Five questionnaire items compared with logged behavior for 19 participants (`results/results.json`, key `RQ3`; correlations only, no responses). |
 | RQ4 | Can a warning flag over-reliance before submission? | Running the sample inputs would have flagged 174 of the 381 over-reliance events. Among answers that passed the samples, a learned warning held out by participant flagged 68.8% of the wrong ones at a 17.8% false-alarm rate, more than a stage-only rule (difference 0.296, 95% CI 0.207 to 0.371), and reached an AUC of 0.77 held out by problem. |
 | RQ5 | What happens after the judge rejects an AI answer? | After 378 rejected unchanged submissions, unchanged use stayed high (170 of 178 decisions with three or more earlier rejections, `results/additional_1.json`). Of the 109 participant–problem pairs with such a rejection, 92 were later solved (84.4%, 95% CI 71.6 to 94.1), after a median of 6.5 minutes (`results/recovery.json`). |
@@ -121,6 +120,10 @@ of participants). Expected last line: `34 of 34 checks match results/results.jso
 attributed answer, decisions with exactly one runnable answer, the last runnable answer and every runnable answer) and
 checks it against `results/selectivity.json`. Expected last line: `4 of 4 units match results/selectivity.json`.
 
+`python reproduce/difficulty.py` (standard library) recomputes, per level of problem difficulty, the correct answers under
+AOJ, unchanged use and over-reliance, and checks them against `results/difficulty.json`. Expected last line:
+`12 of 12 counts match results/difficulty.json`.
+
 `python reproduce/within_participant_stage.py` (standard library) recomputes the within-participant stage comparison
 in `results/within_stage.json`: unchanged use and over-reliance at stage 1 and at stages 2-5 for the participants
 with decisions at both.
@@ -147,7 +150,8 @@ script that made it. Input locations are set in [`code/config.py`](code/config.p
 | 7. Additional analyses | `study2_additional1.py` to `study2_additional6.py` | `results/additional_1.json` to `additional_6.json` |
 | 8. Independent-oracle results | `study2_oracle_vs_aoj.py`; steps 5 and 7 run with the oracle labels | `results/oracle_vs_aoj.json`, `results/oracle_labels/*.json` |
 | 9. Recovery and selectivity | `study2_recovery.py`, `study2_selectivity.py` | `results/recovery.json`, `results/selectivity.json` |
-| 10. Figures | `study2_figures.py` | `figures/*.pdf` |
+| 10. Problem difficulty and progress | `study2_case_vectors.py` (every program on every AOJ test case), `study2_difficulty.py` | `results/difficulty.json` |
+| 11. Figures | `study2_figures.py` | `figures/*.pdf` |
 | Release tables | `export_pseudonymised.py` | `data/answers.csv`, `data/decisions.csv` |
 
 `build_episode_audit.py` (log parsing) and `analyze_questionnaire.py` (questionnaire items, used for RQ3) provide

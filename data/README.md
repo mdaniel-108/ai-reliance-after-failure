@@ -44,3 +44,7 @@ fails the statement's sample inputs and **undetectable** otherwise.
 
 The rules that turn these columns into the paper's answer classes and reliance categories are in
 `reproduce/reproduce_rq1_rq2.py` and, in full, in `code/study2_analyse.py`.
+
+The `aoj_cases` counts come from runs with 20 s per case that stop at the first case exceeding it. The progress results in
+`results/difficulty.json` use separate runs of every case with AOJ's own time limits (`code/study2_case_vectors.py`), so they
+cannot be recomputed exactly from these columns.
