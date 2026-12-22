@@ -6,9 +6,11 @@ manuscript *Human–AI Co-Creation After Failure: Reliance, Verification, and Re
 Archived on Zenodo: [10.5281/zenodo.25471247](https://doi.org/10.5281/zenodo.25471247) (this DOI always leads to the latest version).
 
 The study follows every answer an AI assistant gave after a failed submission in one four-hour AI-permitted programming
-session (21 participants, 13 contest problems). Each answer with runnable code is evaluated using the judging infrastructure of
-the Aizu Online Judge (AOJ), where the 13 problems are published as problems 4096 to 4108, and linked to the
-participant's next submission. The programs were submitted under a dedicated AOJ account, `ai_generated_pck2026`,
+session (21 participants, 13 contest problems). The session ran at the same time as the official final of PC Koshien 2026,
+in a separate room of the same venue, on the same newly written problems. During the session, submissions went to the
+contest's own judging system. After the contest, the 13 problems were published on the Aizu Online Judge (AOJ) as
+problems 4096 to 4108, with the same statements and test cases. Each answer with runnable code was then evaluated on AOJ
+and linked to the participant's next submission. The programs were submitted under a dedicated AOJ account, `ai_generated_pck2026`,
 whose name marks the code as AI-generated.
 
 > **No participant data are included.** There is no source code, prompt, assistant answer, timestamp, judge
